@@ -1,23 +1,24 @@
 # seventyhospitality.com
 
-The Seventy Hospitality website. It's static HTML and CSS: no build step, no framework, no dependencies.
+The Seventy Hospitality website. It's static HTML, CSS and a little vanilla JavaScript: no build step, no framework, no dependencies.
 
 ```
-├── index.html      # Home: brand panels for Yumpling, Club 70 and Lenny's
-├── about.html      # About
-├── team.html       # Team
-├── contact.html    # Contact
+├── index.html      # Home: full-screen slideshow, who we are, brands, what we offer, press
+├── about.html      # About: our story, values, mission, team
 ├── terms.html      # Terms of Use (covers the site and the Club 70 app)
 ├── privacy.html    # Privacy Policy (covers the site and the Club 70 app)
+├── team.html       # Redirects to about.html#team (kept so old links work)
+├── contact.html    # Redirects to index.html#press (kept so old links work)
 ├── assets/
 │   ├── site.css    # All styles
-│   ├── img/        # Photos
-│   └── svg/        # Logos and icons
+│   ├── motion.js   # Scroll reveals and the sticky header, shared by every page
+│   ├── img/        # Photos, slideshow images and team/ portraits
+│   └── svg/        # Brand logos
 ├── favicon.png
 └── CNAME           # Custom domain for GitHub Pages. Don't delete or rename it.
 ```
 
-Fonts (Manrope, Playfair Display, Tenor Sans) load from Google Fonts in each page's `<head>`.
+Fonts (Libre Caslon Display, Libre Caslon Text and Manrope) load from Google Fonts in each page's `<head>`.
 
 ## Running it locally
 
