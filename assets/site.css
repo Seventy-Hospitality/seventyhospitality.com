@@ -49,9 +49,32 @@ html {
   transition-delay: calc(var(--d, 0) * 140ms);
 }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
+/* Heading that lights up word by word once it's well into view: motion.js wraps each word (an <em> counts
+   as one), numbers it --i, and adds .is-lit; each word then fades up 110ms after the one before. */
+.js [data-light] .lw { opacity: .16; transition: opacity .7s ease; transition-delay: calc(var(--i, 0) * 110ms); }
+.js [data-light].is-lit .lw { opacity: 1; }
+
+/* Fine film grain over the page (About), so the flat green reads as a surface. Fixed, so it doesn't scroll. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 html, body { margin: 0; }
+/* Page background tone. Sections marked data-tone shift it as they reach mid-screen (motion.js sets
+   data-tone on <html>), easing between shades like chapters. Registered so the colour can transition. */
+@property --tone { syntax: "<color>"; inherits: true; initial-value: #121A14; }
+:root { --tone: var(--ink); transition: --tone 1.4s ease; }
+html[data-tone="story"]   { --tone: #1B261D; }   /* lightest: the opening */
+html[data-tone="values"]  { --tone: #0E1510; }   /* a clear step deeper, so the cards lift */
+html[data-tone="mission"] { --tone: #090D0A; }   /* deepest: the statement on near-black */
+html[data-tone="team"]    { --tone: #161C15; }   /* warmer, lighter: the people */
 body {
-  background: var(--ink);
+  background: var(--tone);
   color: var(--cream);
   font-family: var(--body);
   -webkit-font-smoothing: antialiased;
@@ -62,7 +85,8 @@ a:hover { color: var(--sage); }
 a:focus-visible, button:focus-visible { outline: 1px solid var(--sage); outline-offset: 4px; }
 p, h1, h2, h3 { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
-.story__lead, .values__lead { text-wrap: pretty; } /* full width like the text below, but no one-word last line */
+/* Paragraphs: no one-word last line. */
+.story__lead, .intro__text, .value__desc, .person__bio { text-wrap: pretty; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--content-gutter); }
 .wrap--wide { padding-inline: var(--gutter); }
@@ -131,19 +155,16 @@ h1, h2, h3 { text-wrap: balance; }
   clip-path: inset(0 -100vmax);
 }
 .masthead.is-scrolled {
-  background: rgba(18, 26, 20, .82);
-  box-shadow: 0 0 0 100vmax rgba(18, 26, 20, .82);
+  background: color-mix(in srgb, var(--tone) 82%, transparent);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--tone) 82%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
-/* Hairline under the header, inset from the edges. */
-.masthead::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: calc(var(--gutter) + 36px);
-  right: calc(var(--gutter) + 36px);
-  border-bottom: 1px solid var(--line);
+/* Hairline under the header, edge to edge. A border image stretched outward paints past the max width
+   without making the page scroll sideways (outset is drawn, not laid out). */
+.masthead {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 1px 0 / 0 100vmax;
 }
 /* The 7 hangs below the letters; nudge down so the caps line up with the nav. */
 .masthead__logo img { width: auto; height: 18px; opacity: .9; transform: translateY(3px); }
@@ -263,12 +284,12 @@ h1, h2, h3 { text-wrap: balance; }
 
 .portfolio__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); /* always 2 × 2 */
-  gap: 96px 48px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* all four in one row; 2 × 2 on narrower screens */
+  gap: 32px;
 }
 
-.brand { display: flex; flex-direction: column; gap: 28px; }
-.brand__img { width: 100%; height: 620px; object-fit: cover; }
+.brand { display: flex; flex-direction: column; gap: 24px; }
+.brand__img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 
 /* Brand logo centred on its photo, over a soft scrim so it reads on any image. */
 .brand__media { position: relative; overflow: hidden; }
@@ -306,7 +327,7 @@ h1, h2, h3 { text-wrap: balance; }
 .brand__name {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 38px;
+  font-size: 30px;
   line-height: 1.05;
   letter-spacing: -.01em;
 }
@@ -316,15 +337,14 @@ h1, h2, h3 { text-wrap: balance; }
   font-weight: 300;
   color: var(--muted);
 }
-/* Name on the left, location (and website) right-aligned on the same row. Wraps under the name on narrow cards. */
+/* Name, then location (and website) underneath, so all four cards line up. */
 .brand__row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start; /* location label sits at the top of the row */
-  gap: 6px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
-.brand__meta { white-space: nowrap; padding-top: 4px; }
+.brand__meta { line-height: 1.7; }   /* may wrap after the dot on narrow cards */
 .brand__meta a {
   color: var(--quiet);
   text-decoration: underline;
@@ -333,25 +353,99 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .brand__meta a:hover { color: var(--cream); text-decoration-color: currentColor; }
 
-/* ---------- About page ---------- */
+/* ---------- Our business (home) ---------- */
 
-/* Intro: centred, label above. */
-.intro {
+/* What we offer (home): six cards, square-cornered like the About page's value cards. Each holds a dark
+   "well" with an illustration, then the name and description. */
+.offers { padding-top: 64px; padding-bottom: 160px; }
+.offers__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 × 2 */
+  gap: 24px;
+}
+.offer {
   display: flex;
   flex-direction: column;
+  padding: 10px;
+  background: #17211A;
+  border: 1px solid rgba(236, 233, 223, .08);
+}
+.offer__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  border: 1px solid rgba(236, 233, 223, .05);
+  background: #0E1510;
+}
+/* Illustrations: sage line work with soft fills (.s), gold accents (.g), thin detail lines (.t),
+   dashed (.d), gold dotted (.gd), gold line (.gl). The sketch filter adds a slight hand-drawn wobble. */
+.offer__art {
+  position: relative;
+  width: 32%;
+  max-width: 116px;
+  height: auto;
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#sketch);
+  transition: transform .6s var(--ease);
+}
+.offer__art .s { fill: rgba(201, 209, 174, .09); }
+.offer__art .g { fill: rgba(212, 179, 108, .32); stroke: var(--gold); }
+.offer__art .t { stroke-width: 1; opacity: .7; }
+.offer__art .d { stroke-dasharray: 2 4; }
+.offer__art .gd { stroke: var(--gold); stroke-dasharray: .5 4.5; stroke-width: 1.6; opacity: 1; }
+.offer__art .gl { stroke: var(--gold); opacity: 1; }
+.offer:hover .offer__art { transform: translateY(-4px) scale(1.03); }
+.offer__text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 18px 18px;
+}
+.offer__name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+}
+.offer__desc {
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 300;
+  color: var(--muted);
+}
+/* Holds the shared SVG filter without taking up space. */
+.sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- About page ---------- */
+
+/* Our story and Our mission: label, heading, paragraph, centred, each filling a screen below the
+   sticky header. The label sits 20px above the heading like every other section label; the paragraph 36px below. */
+.intro, .mission {
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 36px;
+  gap: 20px;
   padding-top: 136px;
   padding-bottom: 120px;
   text-align: center;
 }
+.intro__title, .mission .values__title { margin-bottom: 16px; }
+/* Same size and width as the other About section titles (.values__title, .team__title). */
 .intro__title {
-  max-width: 1080px;
+  max-width: 860px;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 64px;
-  line-height: 1.1;
-  letter-spacing: -.02em;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -.015em;
 }
 .intro__title em { font-size: .93em; }
 .intro__text {
@@ -372,18 +466,8 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* Our values: label, heading, then a bento row of four cards. */
-.values { padding-top: 64px; padding-bottom: 136px; }
-/* Our mission: its own centred section below the values. */
-.values .values__title { max-width: 860px; }   /* match the team heading */
-.mission { padding-top: 136px; padding-bottom: 120px; }   /* same space as Our story (.intro) */
-/* Our story and Our mission each fill a screen (below the sticky header), content centred, so they match. */
-.intro, .mission {
-  min-height: calc(100svh - var(--header-h));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.mission .values__mission { margin-bottom: 0; }
+.values { padding-top: 96px; padding-bottom: 136px; }
+.values__title { max-width: 860px; }   /* same width as the team heading, so lines break alike */
 .values__head { margin-bottom: 40px; }
 .values__title {
   font-family: var(--display);
@@ -393,16 +477,6 @@ h1, h2, h3 { text-wrap: balance; }
   letter-spacing: -.015em;
 }
 .values__title em { font-size: .93em; }
-.values__mission { margin-bottom: 80px; }
-.values__lead {
-  max-width: 760px;
-  margin-inline: auto;
-  text-align: center;
-  font-family: var(--display);
-  font-size: 26px;
-  line-height: 1.45;
-  color: var(--muted);
-}
 .values__grid {
   display: grid;
   /* Bento row: wide photo card | two stacked text cards | tall photo card. */
@@ -456,6 +530,9 @@ h1, h2, h3 { text-wrap: balance; }
   stroke-linejoin: round;
 }
 .value__name {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2.3em;   /* two lines, so descriptions start level across a row */
   font-family: var(--display);
   font-weight: 400;
   font-size: 30px;
@@ -469,42 +546,7 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--muted);
 }
 
-/* What we offer (home): six items with line icons. */
-.offers { padding-top: 64px; padding-bottom: 160px; }
-.offers__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 × 2 */
-  gap: 72px 40px;
-}
-.offer {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.offer__icon {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 20px;
-  fill: none;
-  stroke: var(--sage);
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.offer__name {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 28px;
-  line-height: 1.15;
-}
-.offer__desc {
-  font-size: 15px;
-  line-height: 1.7;
-  font-weight: 300;
-  color: var(--muted);
-}
-
-.team { padding-bottom: 176px; }
+.team { padding-top: 96px; padding-bottom: 176px; }
 .team__head { margin-bottom: 72px; }
 .team__title {
   max-width: 860px; /* wrap to two lines like the other section titles */
@@ -527,21 +569,26 @@ h1, h2, h3 { text-wrap: balance; }
 .person { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }  /* portrait and text centred */
 /* Portrait: chalk-style illustration straight on the page, no background. */
 .person__portrait {
-  /* Portrait opacity: change this value. (Setting `opacity` on .person__portrait itself does nothing:
-     the scroll-reveal animation sets the wrapper back to 1, so the value is applied to the image.) */
-  --portrait-opacity: .8;
+  /* Portrait colour and opacity: change these values. (Setting `opacity` on .person__portrait itself does
+     nothing: the scroll-reveal animation sets the wrapper back to 1, so the value is applied to the drawing.) */
+  --portrait-color: white;
+  --portrait-opacity: .85;
   position: relative;
-  width: min(100%, 240px);
-  aspect-ratio: 1;          /* always square, so names line up whatever shape the image file is */
+  width: min(100%, 200px);
+  aspect-ratio: 1;
 }
-.person__portrait img {
+/* The SVG drawing is a mask over a solid colour, so its colour comes from CSS. */
+.person__art {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  background: var(--portrait-color);
   opacity: var(--portrait-opacity);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 .person__text { display: flex; flex-direction: column; gap: 10px; }
 .person__name { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; }
@@ -632,29 +679,34 @@ a.press__link[href]:hover { color: var(--gold); border-color: var(--gold); }
 
 /* ---------- Narrow screens ---------- */
 
+/* Portfolio: four across needs room; below this it goes 2 × 2. */
+@media (max-width: 1200px) {
+  .portfolio__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 32px; }
+  .brand__img { aspect-ratio: 4 / 3; }
+}
+
 @media (max-width: 1000px) {
   :root { --gutter: 24px; --nav-gap: 24px; }
   .hero__title { font-size: 60px; line-height: 66px; }
   .story__text { font-size: 17px; }
   .portfolio { padding-bottom: 112px; }
-  .portfolio__grid { gap: 64px 24px; }
-  .brand__img { height: 440px; }
+  .portfolio__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px; }
+  .brand__img { aspect-ratio: auto; height: 440px; }
   .brand__name { font-size: 30px; }
   .press__inner { padding-block: 96px; }
   .intro, .mission { padding-top: 96px; padding-bottom: 88px; }
-  .intro__title { font-size: 52px; }
+  .intro__title { font-size: 44px; }
   .legal__title { font-size: 52px; }
-  .values { padding-bottom: 112px; }
+  .values { padding-top: 80px; padding-bottom: 112px; }
   .values__title { font-size: 44px; }
-  .values__lead { font-size: 22px; }
-  .values__mission { margin-bottom: 56px; }
   .value { --pad: 32px; }
   .values__grid { grid-template-columns: 1fr 1fr; grid-template-areas: "a a" "b c" "d d"; }
   .value__media, .value__media img { min-height: 220px; }
   .value__name { font-size: 26px; }
+  .value--a .value__name, .value--d .value__name { min-height: 0; }   /* full-width here: no neighbour to line up with */
   .offers { padding-bottom: 112px; }
-  .offers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 24px; }
-  .team { padding-bottom: 128px; }
+  .offers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .team { padding-top: 80px; padding-bottom: 128px; }
   .team__title { font-size: 44px; }
   .team__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 24px; }
   .person, .person:nth-child(1), .person:nth-child(2) { grid-column: span 2; }
@@ -665,7 +717,6 @@ a.press__link[href]:hover { color: var(--gold); border-color: var(--gold); }
   /* Header: logo on its own row, links split left and right underneath. Content keeps a simple side margin. */
   :root { --gutter: 16px; --nav-gap: 20px; --content-gutter: 24px; --header-h: 96px; }
   .masthead { grid-template-columns: 1fr 1fr; row-gap: 14px; }
-  .masthead::after { left: var(--gutter); right: var(--gutter); }
   .masthead__logo { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
   .masthead__logo img { height: 15px; }
   .hero__inner { padding-bottom: 56px; }
@@ -683,7 +734,6 @@ a.press__link[href]:hover { color: var(--gold); border-color: var(--gold); }
   .brand .label { font-size: 9px; letter-spacing: .18em; }
   .brand__name { font-size: 22px; }
   .brand__desc { font-size: 13px; line-height: 1.6; }
-  .brand__meta { white-space: normal; }
   .press__inner { padding-block: 72px; }
   .legal { padding-top: 64px; padding-bottom: 96px; }
   .legal__head { margin-bottom: 48px; }
@@ -696,30 +746,27 @@ a.press__link[href]:hover { color: var(--gold); border-color: var(--gold); }
   .intro, .mission { min-height: 0; }
   .intro__title { font-size: 36px; }
   .intro__text { font-size: 16px; }
-  .values { padding-top: 32px; padding-bottom: 88px; }
+  .values { padding-top: 64px; padding-bottom: 88px; }
   .values__head { margin-bottom: 24px; }
   .values__title { font-size: 36px; }
-  .values__lead { font-size: 19px; }
-  .values__mission { margin-bottom: 40px; }
   /* Values stack on phones: the cards hold longer copy than the 2-up brand cards. */
   .values__grid { grid-template-columns: 1fr; gap: 16px; }
   .value { --pad: 24px; padding-top: 28px; gap: 10px; }
   .values__grid { grid-template-areas: "a" "b" "c" "d"; }
   .value__media, .value__media img { min-height: 200px; }
   .value__icon { width: 40px; height: 40px; margin-bottom: 8px; }
-  .value__name { font-size: 24px; }
+  .value__name { min-height: 0; font-size: 24px; }   /* stacked: nothing to line up with */
   .offers { padding-top: 32px; padding-bottom: 88px; }
-  .offers__grid { gap: 40px 16px; }
-  .offer { gap: 10px; }
-  .offer__icon { width: 44px; height: 44px; margin-bottom: 12px; }
-  .offer__name { font-size: 20px; }
-  .offer__desc { font-size: 13px; line-height: 1.6; }
-  .team { padding-bottom: 96px; }
+  .offers__grid { grid-template-columns: 1fr; gap: 16px; }   /* one card per row: the illustrations need the width */
+  .offer__text { padding: 20px 14px 14px; gap: 8px; }
+  .offer__name { font-size: 22px; }
+  .offer__desc { font-size: 14px; line-height: 1.65; }
+  .team { padding-top: 64px; padding-bottom: 96px; }
   .team__head { margin-bottom: 48px; }
   .team__title { font-size: 36px; }
   .team__grid { gap: 40px 16px; }
   .person { gap: 14px; }
-    .person__name { font-size: 22px; }
+  .person__name { font-size: 22px; }
   .person .label { font-size: 9px; letter-spacing: .18em; }
   .person__bio { font-size: 13px; line-height: 1.6; }
 }
@@ -727,4 +774,5 @@ a.press__link[href]:hover { color: var(--gold); border-color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+  .js [data-light] .lw { opacity: 1 !important; }
 }

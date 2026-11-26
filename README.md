@@ -11,8 +11,8 @@ The Seventy Hospitality website. It's static HTML, CSS and a little vanilla Java
 ├── contact.html    # Redirects to index.html#press (kept so old links work)
 ├── assets/
 │   ├── site.css    # All styles
-│   ├── motion.js   # Scroll reveals and the sticky header, shared by every page
-│   ├── img/        # Photos, slideshow images and team/ portraits
+│   ├── motion.js   # Scroll reveals, sticky header, About page tone shifts and lit-up heading
+│   ├── img/        # Photos, slideshow images and team/ portraits (SVG, tinted by CSS)
 │   └── svg/        # Brand logos
 ├── favicon.png
 └── CNAME           # Custom domain for GitHub Pages. Don't delete or rename it.
@@ -43,6 +43,7 @@ GitHub Pages serves this repo from the root of the `main` branch. **Merging to `
 
 1. Branch off `main`: `git checkout -b my-change`
 2. Edit the HTML and `assets/site.css`, and preview locally.
-3. Open a pull request. When it merges to `main`, the site goes live.
+3. If you changed `assets/site.css` or `assets/motion.js`, bump the `?v=` number on their links in every page's HTML (e.g. `site.css?v=10` → `?v=11`). Browsers keep old copies otherwise, and visitors won't see the change.
+4. Open a pull request. When it merges to `main`, the site goes live.
 
 The Club 70 member platform (API, admin web app, mobile app) lives in a separate repo: [Seventy-Hospitality/seventy](https://github.com/Seventy-Hospitality/seventy).
