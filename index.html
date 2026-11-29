@@ -9,15 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=14">
+  <link rel="stylesheet" href="assets/site.css?v=15">
   <!-- Lets the CSS hide content that animates in, only when JS is on to reveal it again. -->
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- Shared SVG filter: a slight hand-drawn wobble for the offer illustrations. -->
-<svg class="sr-defs" aria-hidden="true" focusable="false"><filter id="sketch"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<!-- Logo on the left, links on the right. -->
 <header class="wrap wrap--wide masthead" data-masthead>
   <a class="masthead__logo" href="index.html" aria-label="Seventy Hospitality home"><img src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72"></a>
   <nav class="nav label" aria-label="Main">
@@ -28,7 +25,7 @@
 </header>
 
 <main>
-  <!-- Full-screen hero: the slideshow fills the screen under the header; headline centred.
+  <!-- Hero: a dimmed slideshow under the header; headline on the left.
        Each slide is one <img>: data-word swaps into the headline.
        Add or remove an <img> to change the slides. -->
   <section class="hero">
@@ -38,155 +35,113 @@
       <img src="assets/img/hero-yumpling-spread-2400.jpg" srcset="assets/img/hero-yumpling-spread-1200.jpg 1200w, assets/img/hero-yumpling-spread-2400.jpg 2400w" sizes="100vw" alt="Overhead spread of Yumpling dishes and bubble teas" data-word="dumpling spot" width="2400" height="1615" loading="lazy">
       <img src="assets/img/hero-sports-bar-1672.webp" srcset="assets/img/hero-sports-bar-1000.webp 1000w, assets/img/hero-sports-bar-1672.webp 1672w" sizes="100vw" alt="A packed sports bar under a wall of basketball screens" data-word="sports bar" width="1672" height="941" loading="lazy">
     </div>
-    <div class="wrap wrap--wide hero__inner">
-      <h1 class="hero__title" data-reveal aria-label="Home to the third spaces you keep coming back to."><span aria-hidden="true">Home to the <em class="it hero__word" data-word>third spaces</em><br>you keep coming back to</span></h1>
+    <div class="wrap hero__inner">
+      <h1 class="hero__title" data-reveal aria-label="Home to the third spaces you keep coming back to."><span aria-hidden="true">Home to the <em class="foil hero__word" data-word>third spaces</em><br>you keep coming back to</span></h1>
     </div>
+    <span class="label hero__place">New York City</span>
   </section>
 
-  <!-- Who we are: label left, statement right. Fills a screen of its own. -->
-  <section id="story" class="wrap split story">
-    <span class="label split__label story__label" data-reveal>Who we are</span>
-    <div class="split__body story__body">
-      <p class="story__lead" data-reveal style="--d:1">Seventy Hospitality is a New&nbsp;York hospitality group behind a growing collection of restaurants, bars, and community spaces, with services spanning sports offerings, private events, and professional development.</p>
-      <p class="story__text" data-reveal style="--d:2">We create, invest in and operate places with a clear point of view, from Club&nbsp;70 and Yumpling to Killgreen and Lenny&rsquo;s Sports Club. Partnering with founders, we build brands that foster community, bridge cultures and deliver hospitality worth coming back for.</p>
-    </div>
+  <!-- Who we are. -->
+  <section id="story" class="wrap story">
+    <p class="story__lead" data-reveal>Seventy Hospitality is a New&nbsp;York hospitality group behind a growing collection of restaurants, bars, and community spaces, with services spanning sports offerings, private events, and professional development.</p>
+    <p class="text" data-reveal style="--d:1">We create, invest in and operate places with a clear point of view, from Club&nbsp;70 and Yumpling to Killgreen and Lenny&rsquo;s Sports Club. Partnering with founders, we build brands that foster community, bridge cultures and deliver hospitality worth coming back for.</p>
   </section>
 
   <section id="brands" class="wrap portfolio">
     <span class="label section-label" data-reveal>The portfolio</span>
     <div class="portfolio__grid">
       <article class="brand">
-        <div class="brand__media" data-reveal style="--d:0">
-          <img class="brand__img" src="assets/img/club70.jpg" alt="Club 70 lounge rendering" width="1600" height="1600" loading="lazy">
+        <div class="brand__media zoom" data-reveal style="--d:0">
+          <img class="brand__img zoom__img" src="assets/img/club70.jpg" alt="Club 70 lounge rendering" width="1600" height="1600" loading="lazy">
           <img class="brand__logo brand__logo--club70" src="assets/svg/club70.svg" alt="" width="242" height="82">
         </div>
-        <div class="brand__text">
-          <div class="brand__row" data-reveal style="--d:1">
-            <h3 class="brand__name">Club&nbsp;70</h3>
-            <span class="label brand__meta">Long Island City<span aria-hidden="true"> · </span><a href="https://club70.com" target="_blank" rel="noopener">club70.com</a></span>
-          </div>
-          <p class="brand__desc" data-reveal style="--d:2">Our flagship: a members-only racket club with courts for badminton, pickleball and tennis, plus a lounge and bar.</p>
+        <div class="brand__row" data-reveal style="--d:1">
+          <h3 class="brand__name"><a href="https://club70.com" target="_blank" rel="noopener">Club&nbsp;70</a></h3>
+          <span class="label">Long Island City</span>
         </div>
+        <p class="brand__desc" data-reveal style="--d:2">Our flagship: a members-only racket club with courts for badminton, pickleball and tennis, plus a lounge and bar.</p>
       </article>
       <article class="brand">
-        <div class="brand__media" data-reveal style="--d:1">
-          <img class="brand__img" src="assets/img/yumpling.jpg" alt="Yumpling pork chop bento" width="1600" height="1066" loading="lazy">
+        <div class="brand__media zoom" data-reveal style="--d:1">
+          <img class="brand__img zoom__img" src="assets/img/yumpling.jpg" alt="Yumpling pork chop bento" width="1600" height="1066" loading="lazy">
           <img class="brand__logo brand__logo--yumpling" src="assets/svg/yumpling.svg" alt="" width="122" height="70">
         </div>
-        <div class="brand__text">
-          <div class="brand__row" data-reveal style="--d:2">
-            <h3 class="brand__name">Yumpling</h3>
-            <span class="label brand__meta">New&nbsp;York<span aria-hidden="true"> · </span><a href="https://yumpling.com" target="_blank" rel="noopener">yumpling.com</a></span>
-          </div>
-          <p class="brand__desc" data-reveal style="--d:3">The first Taiwanese fast-casual concept born in New&nbsp;York, rooted in family recipes and known for its popcorn chicken.</p>
+        <div class="brand__row" data-reveal style="--d:2">
+          <h3 class="brand__name"><a href="https://yumpling.com" target="_blank" rel="noopener">Yumpling</a></h3>
+          <span class="label">New&nbsp;York</span>
         </div>
+        <p class="brand__desc" data-reveal style="--d:3">The first Taiwanese fast-casual concept born in New&nbsp;York, rooted in family recipes and known for its popcorn chicken.</p>
       </article>
       <article class="brand">
-        <div class="brand__img brand__img--blank" data-reveal style="--d:0" aria-hidden="true"><span class="it">Killgreen</span></div>
-        <div class="brand__text">
-          <div class="brand__row" data-reveal style="--d:1">
-            <h3 class="brand__name">Killgreen</h3>
-            <span class="label brand__meta">Long Island City</span>
-          </div>
-          <p class="brand__desc" data-reveal style="--d:2">A tea-forward cocktail bar named after shāqīng, the tea-making step that locks in a leaf&rsquo;s flavor at its peak.</p>
+        <div class="brand__media brand__media--blank zoom" data-reveal style="--d:2" aria-hidden="true"><span class="foil">Killgreen</span></div>
+        <div class="brand__row" data-reveal style="--d:3">
+          <h3 class="brand__name">Killgreen</h3>
+          <span class="label">Long Island City</span>
         </div>
+        <p class="brand__desc" data-reveal style="--d:4">A tea-forward cocktail bar named after shāqīng, the tea-making step that locks in a leaf&rsquo;s flavor at its peak.</p>
       </article>
       <article class="brand">
-        <div class="brand__media" data-reveal style="--d:1">
-          <img class="brand__img brand__img--top" src="assets/img/lennys.jpg" alt="Sports bar with a wall of screens" width="651" height="993" loading="lazy">
+        <div class="brand__media zoom" data-reveal style="--d:3">
+          <img class="brand__img zoom__img brand__img--top" src="assets/img/lennys.jpg" alt="Sports bar with a wall of screens" width="651" height="993" loading="lazy">
           <img class="brand__logo brand__logo--lennys" src="assets/svg/lennys.svg" alt="" width="158" height="70">
         </div>
-        <div class="brand__text">
-          <div class="brand__row" data-reveal style="--d:2">
-            <h3 class="brand__name">Lenny&rsquo;s Sports Club</h3>
-            <span class="label brand__meta">Brooklyn</span>
-          </div>
-          <p class="brand__desc" data-reveal style="--d:3">An elevated sports bar built for the modern fan, with a best-in-class viewing experience for every big game.</p>
+        <div class="brand__row" data-reveal style="--d:4">
+          <h3 class="brand__name">Lenny&rsquo;s Sports Club</h3>
+          <span class="label">Brooklyn</span>
         </div>
+        <p class="brand__desc" data-reveal style="--d:5">An elevated sports bar built for the modern fan, with a best-in-class viewing experience for every big game.</p>
       </article>
     </div>
   </section>
 
-  <!-- What Seventy offers: six cards, 3 × 2 on desktop. Each has an illustration in a dark well, then name and description. -->
+  <!-- What Seventy offers: a numbered list, 3 × 2 on desktop. -->
   <section id="business" class="wrap offers">
     <span class="label section-label" data-reveal>Our business</span>
-    <div class="offers__grid">
-      <article class="offer" data-reveal>
-        <div class="offer__visual">
-          <!-- A cocktail glass. -->
-          <svg class="offer__art" viewBox="0 0 120 120" aria-hidden="true"><path class="g" d="M39 41h42L60 62z"/><path d="M30 35h60L60 67z"/><path d="M60 67v27"/><ellipse cx="60" cy="97" rx="15" ry="3"/><path d="M73 25L52 50"/><circle class="s" cx="57" cy="44" r="5"/><path class="t" d="M41 38h10"/><circle class="t" cx="66" cy="49" r="1.2"/><circle class="t" cx="62" cy="54" r="1"/><path class="t" d="M93 22v8M89 26h8M27 54v6M24 57h6"/></svg>
-        </div>
-        <div class="offer__text">
-          <h3 class="offer__name">Restaurants &amp; bars</h3>
-          <p class="offer__desc">We create and run our own restaurants and bars, from fast-casual counters to cocktail lounges.</p>
-        </div>
-      </article>
-      <article class="offer" data-reveal style="--d:1">
-        <div class="offer__visual">
-          <!-- A racket. -->
-          <svg class="offer__art" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="strings"><ellipse cx="44" cy="44" rx="16" ry="22"/></clipPath></defs><g transform="rotate(-35 44 44)"><ellipse class="s" cx="44" cy="44" rx="19" ry="25"/><ellipse cx="44" cy="44" rx="16" ry="22"/><g class="t" clip-path="url(#strings)"><path d="M32 20v48M36 20v48M40 20v48M44 20v48M48 20v48M52 20v48M56 20v48M26 26h36M26 30h36M26 34h36M26 38h36M26 42h36M26 46h36M26 50h36M26 54h36M26 58h36M26 62h36"/></g><path d="M40 68.5l4 6 4-6M44 74.5v13"/><rect class="g" x="40.5" y="87.5" width="7" height="20" rx="3"/></g><g transform="rotate(28 88 38)"><path class="s" d="M76 24l7 24h10l7-24z"/><ellipse cx="88" cy="24" rx="12" ry="3"/><path class="t" d="M86 48l-4-24M90 48l4-24M88 48V21M79 36h18"/><path class="g" d="M83 48h10a5 5 0 0 1-10 0z"/></g></svg>
-        </div>
-        <div class="offer__text">
-          <h3 class="offer__name">Clubs &amp; membership</h3>
-          <p class="offer__desc">Membership clubs that bring racket sports, social space and programming together under one roof.</p>
-        </div>
-      </article>
-      <article class="offer" data-reveal style="--d:2">
-        <div class="offer__visual">
-          <!-- A place setting. -->
-          <svg class="offer__art" viewBox="0 0 120 120" aria-hidden="true"><circle class="s" cx="60" cy="62" r="24"/><circle cx="60" cy="62" r="16"/><circle class="t gd" cx="60" cy="62" r="20.5"/><path class="g" d="M55 64c1-7 7-11 13-10-1 6-6 11-13 10z"/><path class="t" d="M52 70c4-3 8-7 11-12"/><path d="M20 40v10a4 4 0 0 0 8 0V40M24 40v10M24 54v34"/><path class="s" d="M96 38c-5 4-6 12-6 18h6z"/><path d="M96 38v50"/></svg>
-        </div>
-        <div class="offer__text">
-          <h3 class="offer__name">Private dining &amp; events</h3>
-          <p class="offer__desc">Catering, buyouts and private events across our venues, from office lunches to full-house celebrations.</p>
-        </div>
-      </article>
-      <article class="offer" data-reveal>
-        <div class="offer__visual">
-          <!-- A drafting compass drawing a gold arc. -->
-          <svg class="offer__art" viewBox="0 0 120 120" aria-hidden="true"><path class="s" d="M60 28L38 92h44z" style="stroke:none"/><path d="M60 18v-6"/><circle cx="60" cy="22" r="4"/><path d="M57.5 25.5L38 92M62.5 25.5L80 84"/><path class="g" d="M77.5 83h5l-2 9z"/><path class="t" d="M48 62h24"/><path class="gl d" d="M26 100q34 12 68 0"/></svg>
-        </div>
-        <div class="offer__text">
-          <h3 class="offer__name">Design &amp; consulting</h3>
-          <p class="offer__desc">Concept, interiors and brand design, done in house and offered to partners opening their own spaces.</p>
-        </div>
-      </article>
-      <article class="offer" data-reveal style="--d:1">
-        <div class="offer__visual">
-          <!-- A building with an arched door. -->
-          <svg class="offer__art" viewBox="0 0 120 120" aria-hidden="true"><path class="s" d="M28 100V40h64v60"/><path d="M24 40h72M28 34h64v6"/><circle class="t" cx="60" cy="48" r="3.5"/><path class="g" d="M32 56h56l-4 10H36z"/><path class="t" d="M46 56l-1 10M56 56v10M64 56v10M74 56l1 10"/><path class="t" d="M36 66q3 4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0"/><path d="M52 100V84a8 8 0 0 1 16 0v16"/><rect x="34" y="76" width="12" height="14"/><rect x="74" y="76" width="12" height="14"/><path class="t" d="M40 76v14M80 76v14"/><path d="M16 100h88"/></svg>
-        </div>
-        <div class="offer__text">
-          <h3 class="offer__name">Investment &amp; development</h3>
-          <p class="offer__desc">Capital and construction expertise to take a founder&rsquo;s concept from site search to opening night.</p>
-        </div>
-      </article>
-      <article class="offer" data-reveal style="--d:2">
-        <div class="offer__visual">
-          <!-- Rising steps. -->
-          <svg class="offer__art" viewBox="0 0 120 120" aria-hidden="true"><path class="s" d="M20 100V86h20V72h20V58h20V44h20v56z"/><path d="M16 100h88"/><path d="M90 44V18"/><path class="g" d="M90 18l16 5-16 5z"/><path class="t d" d="M28 80c8-2 12-6 20-14s12-4 20-14 10-8 16-14"/></svg>
-        </div>
-        <div class="offer__text">
-          <h3 class="offer__name">Professional development</h3>
-          <p class="offer__desc">Training and clear paths to grow, so our people can build lasting careers in hospitality.</p>
-        </div>
-      </article>
-    </div>
+    <ol class="offers__grid">
+      <li class="offer" data-reveal>
+        <span class="label offer__num" aria-hidden="true">01</span>
+        <h3 class="offer__name">Restaurants &amp; bars</h3>
+        <p class="offer__desc">We create and run our own restaurants and bars, from fast-casual counters to cocktail lounges.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:1">
+        <span class="label offer__num" aria-hidden="true">02</span>
+        <h3 class="offer__name">Clubs &amp; membership</h3>
+        <p class="offer__desc">Membership clubs that bring racket sports, social space and programming together under one roof.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:2">
+        <span class="label offer__num" aria-hidden="true">03</span>
+        <h3 class="offer__name">Private dining &amp; events</h3>
+        <p class="offer__desc">Catering, buyouts and private events across our venues, from office lunches to full-house celebrations.</p>
+      </li>
+      <li class="offer" data-reveal>
+        <span class="label offer__num" aria-hidden="true">04</span>
+        <h3 class="offer__name">Design &amp; consulting</h3>
+        <p class="offer__desc">Concept, interiors and brand design, done in house and offered to partners opening their own spaces.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:1">
+        <span class="label offer__num" aria-hidden="true">05</span>
+        <h3 class="offer__name">Investment &amp; development</h3>
+        <p class="offer__desc">Capital and construction expertise to take a founder&rsquo;s concept from site search to opening night.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:2">
+        <span class="label offer__num" aria-hidden="true">06</span>
+        <h3 class="offer__name">Professional development</h3>
+        <p class="offer__desc">Training and clear paths to grow, so our people can build lasting careers in hospitality.</p>
+      </li>
+    </ol>
   </section>
 
-  <section id="press" class="press">
-    <div class="wrap split press__inner">
-      <span class="label split__label" data-reveal>Press &amp; inquiries</span>
-      <div class="split__body press__items">
-        <div class="press__item" data-reveal style="--d:1">
-          <span class="press__key">Email</span>
-          <a class="press__link" href="mailto:contact@seventyhospitality.com">contact@seventyhospitality.com</a>
-        </div>
-        <div class="press__item" data-reveal style="--d:2">
-          <span class="press__key">Media kit</span>
-          <!-- Placeholder: add href="..." pointing at the media kit file when it's ready. -->
-          <a class="press__link">Download PDF, logos and imagery <span aria-hidden="true">&darr;</span></a>
-        </div>
+  <section id="press" class="wrap split press">
+    <span class="label split__label" data-reveal>Press &amp; inquiries</span>
+    <div class="split__body press__items">
+      <div class="press__item" data-reveal style="--d:1">
+        <span class="press__key">Email</span>
+        <a class="press__link" href="mailto:contact@seventyhospitality.com">contact@seventyhospitality.com</a>
+      </div>
+      <div class="press__item" data-reveal style="--d:2">
+        <span class="press__key">Media kit</span>
+        <!-- Placeholder: add href="..." pointing at the media kit file when it's ready. -->
+        <a class="press__link">Download PDF, logos and imagery <span aria-hidden="true">&darr;</span></a>
       </div>
     </div>
   </section>
@@ -222,9 +177,9 @@
         word.textContent = slides[current].dataset.word;
         word.classList.remove('is-out');
       }, 350);
-    }, 3800);
+    }, 4500);
   })();
 </script>
-<script src="assets/motion.js?v=14"></script>
+<script src="assets/motion.js?v=15"></script>
 </body>
 </html>

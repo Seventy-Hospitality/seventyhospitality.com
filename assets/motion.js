@@ -1,4 +1,4 @@
-// Shared page motion: scroll reveals, the sticky header's backing, the page tone and lit-up headings.
+// Shared page motion: scroll reveals, the sticky header's backing and lit-up headings.
 
 // Fade content up as it scrolls into view (once each). Mark elements with data-reveal;
 // style="--d:N" staggers them by N steps.
@@ -35,17 +35,6 @@
   var onScroll = function () { head.classList.toggle('is-scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-})();
-
-// Shift the page tone as each [data-tone] section reaches the middle of the screen (colours in site.css).
-(function () {
-  var sections = document.querySelectorAll('[data-tone]');
-  if (!sections.length || !('IntersectionObserver' in window)) return;
-  var root = document.documentElement;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) root.dataset.tone = e.target.dataset.tone; });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  sections.forEach(function (s) { io.observe(s); });
 })();
 
 // Light up [data-light] headings word by word once they've scrolled well into view (their top past 60% of

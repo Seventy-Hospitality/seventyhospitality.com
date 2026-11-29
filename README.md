@@ -3,15 +3,15 @@
 The Seventy Hospitality website. It's static HTML, CSS and a little vanilla JavaScript: no build step, no framework, no dependencies.
 
 ```
-├── index.html      # Home: full-screen slideshow, who we are, brands, what we offer, press
-├── about.html      # About: our story, values, mission, team
+├── index.html      # Home: hero slideshow, who we are, brands, what we offer, press
+├── about.html      # About: our story, values, mission, team, press
 ├── terms.html      # Terms of Use (covers the site and the Club 70 app)
 ├── privacy.html    # Privacy Policy (covers the site and the Club 70 app)
 ├── team.html       # Redirects to about.html#team (kept so old links work)
 ├── contact.html    # Redirects to index.html#press (kept so old links work)
 ├── assets/
 │   ├── site.css    # All styles
-│   ├── motion.js   # Scroll reveals, sticky header, About page tone shifts and lit-up heading
+│   ├── motion.js   # Scroll reveals, sticky header, About page lit-up heading
 │   ├── img/        # Photos, slideshow images and team/ portraits (SVG, tinted by CSS)
 │   └── svg/        # Brand logos
 ├── favicon.png
