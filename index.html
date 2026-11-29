@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=11">
+  <link rel="stylesheet" href="assets/site.css?v=14">
   <!-- Lets the CSS hide content that animates in, only when JS is on to reveal it again. -->
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -17,20 +17,18 @@
 <!-- Shared SVG filter: a slight hand-drawn wobble for the offer illustrations. -->
 <svg class="sr-defs" aria-hidden="true" focusable="false"><filter id="sketch"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
-<!-- Logo centred; Brands and About on the left, Contact on the right. -->
+<!-- Logo on the left, links on the right. -->
 <header class="wrap wrap--wide masthead" data-masthead>
-  <nav class="nav nav--left label" aria-label="Main">
+  <a class="masthead__logo" href="index.html" aria-label="Seventy Hospitality home"><img src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72"></a>
+  <nav class="nav label" aria-label="Main">
     <a href="#brands">Brands</a>
     <a href="about.html">About</a>
-  </nav>
-  <a class="masthead__logo" href="index.html" aria-label="Seventy Hospitality home"><img src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72"></a>
-  <nav class="nav nav--right label" aria-label="Contact">
     <a href="#press">Contact</a>
   </nav>
 </header>
 
 <main>
-  <!-- Full-screen hero: the slideshow fills the screen under the header; headline bottom-left.
+  <!-- Full-screen hero: the slideshow fills the screen under the header; headline centred.
        Each slide is one <img>: data-word swaps into the headline.
        Add or remove an <img> to change the slides. -->
   <section class="hero">
@@ -227,6 +225,6 @@
     }, 3800);
   })();
 </script>
-<script src="assets/motion.js?v=11"></script>
+<script src="assets/motion.js?v=14"></script>
 </body>
 </html>

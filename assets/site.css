@@ -16,11 +16,10 @@
   --italic: "Libre Caslon Text", Georgia, serif;
   --body: "Manrope", "Helvetica Neue", Arial, sans-serif;
 
-  --gutter: 44px;          /* header edge to the outer nav links */
-  --nav-outer: 72px;       /* fixed width of the outer links (Brands, Contact) so both sides match */
+  --gutter: 44px;          /* header edges: logo on the left, last nav link on the right */
   --nav-gap: 38px;
-  /* Page content lines up with the inner nav links (About on the left), mirrored on the right. */
-  --content-gutter: calc(var(--gutter) + var(--nav-outer) + var(--nav-gap));
+  /* Page content sits further in than the header. */
+  --content-gutter: calc(var(--gutter) + 110px);
   --hero-inset: var(--content-gutter); /* headline inside the full-screen hero */
   --max: 1680px;
   --header-h: 84px;
@@ -143,8 +142,9 @@ h1, h2, h3 { text-wrap: balance; }
   position: sticky;
   top: 0;
   z-index: 10;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  /* Logo on the left, links on the right. */
+  display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 24px;
   min-height: var(--header-h);
@@ -167,13 +167,9 @@ h1, h2, h3 { text-wrap: balance; }
   border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 1px 0 / 0 100vmax;
 }
 /* The 7 hangs below the letters; nudge down so the caps line up with the nav. */
+.masthead__logo { flex-shrink: 0; }   /* never squeezed by the links */
 .masthead__logo img { width: auto; height: 18px; opacity: .9; transform: translateY(3px); }
-.nav { display: flex; flex-wrap: wrap; gap: var(--nav-gap); }
-.nav--right { justify-content: flex-end; }
-/* Equal-width outer links fix where the inner links start, so content can line up with them. */
-.nav--left a:first-child,
-.nav--right a:last-child { flex: 0 0 var(--nav-outer); }
-.nav--right a:last-child { text-align: right; }
+.nav { display: flex; gap: var(--nav-gap); }
 .nav a { color: var(--cream); }
 .nav a:hover { color: var(--sage); }
 /* Current page: underlined without changing the link's height, so the nav stays aligned. */
@@ -203,26 +199,27 @@ h1, h2, h3 { text-wrap: balance; }
   inset: 0;
   z-index: 1;
   background:
+    radial-gradient(ellipse 60% 45% at center, rgba(13, 19, 15, .4), rgba(13, 19, 15, 0)),   /* behind the centred headline */
     linear-gradient(to bottom, rgba(13, 19, 15, .55), rgba(13, 19, 15, 0) 22%),
     linear-gradient(to top, var(--ink) 0%, rgba(18, 26, 20, .85) 18%, rgba(18, 26, 20, .35) 45%, rgba(18, 26, 20, 0) 72%);
   pointer-events: none;
 }
+/* Headline centred on the screen. */
 .hero__inner {
   position: absolute;
-  inset: auto 0 0;
+  inset: 0;
   z-index: 2;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
+  justify-content: center;
+  align-items: center;
   padding-inline: var(--hero-inset);
-  padding-bottom: 112px;
+  text-align: center;
 }
 .hero__title {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 80px;
-  line-height: 88px;
+  font-size: 56px;
+  line-height: 62px;
   letter-spacing: -.015em;
   text-shadow: 0 2px 24px rgba(0, 0, 0, .25);
 }
@@ -687,7 +684,7 @@ a.press__link[href]:hover { color: var(--gold); border-color: var(--gold); }
 
 @media (max-width: 1000px) {
   :root { --gutter: 24px; --nav-gap: 24px; }
-  .hero__title { font-size: 60px; line-height: 66px; }
+  .hero__title { font-size: 44px; line-height: 50px; }
   .story__text { font-size: 17px; }
   .portfolio { padding-bottom: 112px; }
   .portfolio__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px; }
@@ -714,14 +711,12 @@ a.press__link[href]:hover { color: var(--gold); border-color: var(--gold); }
 }
 
 @media (max-width: 640px) {
-  /* Header: logo on its own row, links split left and right underneath. Content keeps a simple side margin. */
-  :root { --gutter: 16px; --nav-gap: 20px; --content-gutter: 24px; --header-h: 96px; }
-  .masthead { grid-template-columns: 1fr 1fr; row-gap: 14px; }
-  .masthead__logo { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
-  .masthead__logo img { height: 15px; }
-  .hero__inner { padding-bottom: 56px; }
+  /* Header: one row, smaller logo and tighter links. Content keeps a simple side margin. */
+  :root { --gutter: 16px; --nav-gap: 14px; --content-gutter: 24px; --header-h: 60px; }
+  .masthead__logo img { height: 13px; }
+  .nav.label { font-size: 10px; letter-spacing: .16em; }
   /* Three lines reserved so the page doesn't jump when the word changes. */
-  .hero__title { min-height: 132px; font-size: 38px; line-height: 44px; }
+  .hero__title { min-height: 108px; font-size: 32px; line-height: 36px; }
   .story { min-height: 0; padding-block: 112px; gap: 32px; }
   .story__lead { font-size: 26px; }
   .story__text { font-size: 16px; }
