@@ -139,18 +139,16 @@ p { text-wrap: pretty; }   /* no one-word last line */
   align-items: center;
   gap: 24px;
   min-height: var(--header-h);
-  border-bottom: 1px solid transparent;
   transition: background-color .4s ease, box-shadow .4s ease;
   /* The backing paints edge to edge, past the max width, without sideways scroll. */
   box-shadow: 0 0 0 100vmax transparent;
   clip-path: inset(0 -100vmax);
 }
 .masthead.is-scrolled {
-  background: rgba(18, 26, 20, .86);
-  box-shadow: 0 0 0 100vmax rgba(18, 26, 20, .86);
+  background: rgba(15, 22, 19, 0.7);
+  box-shadow: 0 0 0 100vmax rgba(15, 22, 19, 0.7);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 1px 0 / 0 100vmax;
 }
 .masthead__logo { flex-shrink: 0; }   /* never squeezed by the links */
 /* The 7 hangs below the letters; nudge down so the caps line up with the nav. */
@@ -487,7 +485,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
 @media (min-width: 1001px) {
   .contact {
     align-content: center;
-    min-height: calc(100svh - var(--header-h) - 102px);   /* 102px: the footer */
+    min-height: calc(100svh - var(--header-h) - 78px);   /* 78px: the footer */
     padding-block: 24px;
   }
   .contact__intro { gap: 24px; }
@@ -579,9 +577,10 @@ p { text-wrap: pretty; }   /* no one-word last line */
   gap: 16px;
   justify-content: space-between;
   align-items: center;
-  padding: 54px 0 34px;
+  padding: 44px 0 24px;
 }
-.footer__links { display: flex; gap: 32px; }
+.footer .label { font-size: 7.5px; line-height: 10px; }
+.footer__links { display: flex; gap: 28px; }
 .footer a { color: var(--quiet); }
 .footer a:hover { color: var(--cream); }
 
@@ -618,9 +617,9 @@ p { text-wrap: pretty; }   /* no one-word last line */
     z-index: 9;
     margin-inline: calc(var(--content-gutter) * -1);
     padding: 16px var(--content-gutter);
-    background: rgba(18, 26, 20, .94);
-    border-bottom: 1px solid var(--line);
+    transition: background-color .4s ease;
   }
+  .masthead.is-scrolled + .chapters .toc { background: #0B110D; }
   .toc ol { flex-direction: row; gap: 28px; }
   .toc a[aria-current]::before { width: 0; margin-right: 0; }
   .chapters__body { padding-top: 72px; }
@@ -639,7 +638,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
   .nav.label { letter-spacing: .16em; }
   /* Scales with the screen so the longest word ("popcorn chicken") still fits on its line. */
   .hero__title { font-size: min(32px, 7vw); line-height: 1.2; }
-  .footer .label { font-size: min(10px, 2.6vw); letter-spacing: .1em; }   /* copyright on one line */
+  .footer__links a { padding-block: 10px; margin-block: -10px; }   /* easier to tap */
   .hero__video { object-position: calc(50% + 100px) 50%; }
   .hero__inner { flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; padding-bottom: 0; }
   .story__lead { font-size: 23px; }

@@ -42,7 +42,7 @@ If it says "Address already in use", or you can't find its terminal, stop whatev
 lsof -ti tcp:8000 -sTCP:LISTEN | xargs kill
 ```
 
-Page links have no `.html` (`/about`, not `about.html`). GitHub Pages serves `about.html` at `/about` by itself, and `serve.py` does the same locally. A plain `python3 -m http.server` doesn't, so links would show "File not found". `npx serve .` also works.
+Page links have no `.html` (`/about`, not `about.html`). GitHub Pages serves `about.html` at `/about` by itself, and `serve.py` does the same locally. Don't use Python's built-in server (`http.server`): it can't open those links.
 
 ## Deploying
 
