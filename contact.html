@@ -4,36 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Seventy Hospitality</title>
-  <meta name="description" content="Seventy Hospitality builds hospitality brands with a reason to exist: Club 70, Yumpling and Lenny's Sports Club.">
+  <meta name="description" content="Press, partnerships, careers or a new idea: send Seventy Hospitality a note.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;800&family=Playfair+Display:ital,wght@0,700;1,500;1,600&family=Tenor+Sans&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=58">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="page-contact">
-<div class="shell">
-  <main class="content">
-    <h1 class="headline">Connect with us</h1>
-    <a class="contact__email" href="mailto:contact@seventyhospitality.com">contact@seventyhospitality.com</a>
-  </main>
-  <aside class="sidebar">
-    <header class="masthead">
-      <a class="masthead__logo" href="index.html"><img src="assets/svg/seventy-logo.svg" alt="Seventy Hospitality" width="226" height="72"></a>
-      <nav aria-label="Main">
-        <ul class="nav">
-          <li><a href="about.html">ABOUT</a></li>
-          <li><a href="team.html">TEAM</a></li>
-          <li><a href="contact.html" aria-current="page">CONTACT</a></li>
-        </ul>
-      </nav>
-    </header>
-    <footer class="footer">
-      <a class="footer__email" href="mailto:contact@seventyhospitality.com">contact@seventyhospitality.com</a>
-      <div class="footer__legal"><a href="terms.html">T&amp;C</a><span aria-hidden="true"></span><a href="privacy.html">Privacy Policy</a></div>
-      <p class="footer__copy">&copy; 2026 Seventy Hospitality<br>All Rights Reserved</p>
-    </footer>
-  </aside>
-</div>
+<body>
+
+<header class="wrap wrap--wide masthead" data-masthead>
+  <a class="masthead__logo" href="/" aria-label="Seventy Hospitality home"><img src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72"></a>
+  <nav class="nav label" aria-label="Main">
+    <a href="/#brands">Brands</a>
+    <a href="/about">About</a>
+    <a href="/contact" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main class="wrap contact">
+  <div class="contact__intro">
+    <h1 class="intro__title" data-light>Every collaboration started with a <em class="foil">conversation.</em></h1>
+    <p class="text contact__text" data-reveal style="--d:1">Press, partnerships, careers or a new idea: send a note and it reaches the whole team. We typically reply within a few days.</p>
+    <dl class="contact__list" data-reveal style="--d:2">
+      <dt class="label">Email</dt>
+      <dd><a class="underline" href="mailto:contact@seventyhospitality.com">contact@seventyhospitality.com</a></dd>
+      <!-- Media kit: add the file's address to href, then uncomment.
+      <dt class="label">Media kit</dt>
+      <dd><a class="underline" href="">Logos, imagery and bios</a></dd>
+      -->
+    </dl>
+    <span class="label contact__place" data-nyc>New York City</span>
+  </div>
+
+  <div class="contact__panel" data-reveal style="--d:1">
+    <!-- FormSubmit emails each message to the address in the action. A new address must confirm by email first (see README). -->
+    <form class="form" action="https://formsubmit.co/contact@seventyhospitality.com" method="post" data-contact-form>
+      <input type="hidden" name="_template" value="table">
+      <!-- Spam trap, hidden from people. -->
+      <input class="form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset class="field">
+        <legend class="label">What&rsquo;s this about?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="Topic" value="Press" data-hint="Tell us about your story, outlet and deadline." checked><span>Press</span></label>
+          <label class="chip"><input type="radio" name="Topic" value="Partnerships" data-hint="Tell us about the site or concept and where it is."><span>Partnerships</span></label>
+          <label class="chip"><input type="radio" name="Topic" value="Careers" data-hint="Tell us about yourself and why you'd like to join us."><span>Careers</span></label>
+          <label class="chip"><input type="radio" name="Topic" value="Something else" data-hint="How can we help?"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <div class="form__pair">
+        <label class="field"><span class="label">Name</span><input type="text" name="Name" placeholder="Your name" autocomplete="name" maxlength="120" required></label>
+        <label class="field"><span class="label">Email</span><input type="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <label class="field"><span class="label">Company or publication</span><input type="text" name="Company" placeholder="Optional" autocomplete="organization" maxlength="160"></label>
+      <label class="field"><span class="label">Message</span><textarea name="Message" rows="5" placeholder="How can we help?" maxlength="5000" required></textarea></label>
+      <div class="form__foot">
+        <p class="form__error" role="alert" data-contact-error hidden>Sorry, your message didn&rsquo;t send. Please try again, or email us directly.</p>
+        <span class="form__alt">Or email <a class="underline" href="mailto:contact@seventyhospitality.com">contact@seventyhospitality.com</a></span>
+        <button class="send" type="submit">Send message</button>
+      </div>
+    </form>
+    <div class="sent" data-contact-sent hidden>
+      <span class="label sent__label">Message sent</span>
+      <h2 class="section-title" tabindex="-1">Thank you. We&rsquo;ll be <em class="foil">in touch.</em></h2>
+      <button class="button" type="button">Send another</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap wrap--wide">
+    <div class="footer__inner">
+      <span class="label">&copy; 2026 Seventy Hospitality, All Rights Reserved</span>
+      <nav class="label footer__links" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/motion.js?v=58"></script>
+<script src="assets/contact.js?v=58"></script>
 </body>
 </html>

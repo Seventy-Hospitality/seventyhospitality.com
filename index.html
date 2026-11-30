@@ -4,52 +4,141 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seventy Hospitality</title>
-  <meta name="description" content="Seventy Hospitality builds hospitality brands with a reason to exist: Club 70, Yumpling and Lenny's Sports Club.">
+  <meta name="description" content="Seventy Hospitality is home to the third spaces you keep coming back to: Club 70, Yumpling, Killgreen and Lenny's Sports Club.">
   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" as="image" href="assets/video/landing-poster.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;800&family=Playfair+Display:ital,wght@0,700;1,500;1,600&family=Tenor+Sans&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Killgreen wordmark: only its letters, loaded without holding up the page. -->
+  <link href="https://fonts.googleapis.com/css2?family=Liu+Jian+Mao+Cao&text=Kilgren&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/site.css?v=58">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="home">
-    <header class="masthead">
-      <a class="masthead__logo" href="index.html"><img src="assets/svg/seventy-logo.svg" alt="Seventy Hospitality" width="226" height="72"></a>
-      <nav aria-label="Main">
-        <ul class="nav">
-          <li><a href="about.html">ABOUT</a></li>
-          <li><a href="team.html">TEAM</a></li>
-          <li><a href="contact.html">CONTACT</a></li>
-        </ul>
-      </nav>
-    </header>
-  <main class="brands">
-    <a class="brand brand--yumpling" href="https://yumpling.com" target="_blank" rel="noopener">
-      <div class="brand__bg" aria-hidden="true"></div>
-      <img class="brand__logo" src="assets/svg/yumpling.svg" alt="Yumpling" width="122" height="70">
-      <div class="brand__info">
-        <p><strong>YUMPLING</strong> is the first Taiwanese fast-casual concept born in New York City. Rooted in family recipes crafted to satisfy everyday cravings, Yumpling serves the best popcorn chicken in the city.</p>
-        <div class="brand__press">as featured in<img src="assets/svg/press.svg" alt="The New York Times, Eater, New York City" width="219" height="49"></div>
-      </div>
-      <span class="brand__link">YUMPLING.COM</span>
-    </a>
-    <a class="brand brand--club70" href="https://club70.com" target="_blank" rel="noopener">
-      <div class="brand__bg" aria-hidden="true"></div>
-      <img class="brand__logo" src="assets/svg/club70.svg" alt="Club 70" width="241" height="80">
-      <div class="brand__info">
-        <p><strong>CLUB 70</strong> is the flagship brand of Seventy Hospitality. Club 70 is a members-only luxury racket club featuring badminton, pickleball, and tennis offerings coming soon to Long Island City.</p>
-      </div>
-      <span class="brand__link">CLUB70.COM</span>
-    </a>
-    <div class="brand brand--lennys" tabindex="0">
-      <div class="brand__bg" aria-hidden="true"></div>
-      <img class="brand__logo" src="assets/svg/lennys.svg" alt="Lenny's" width="158" height="70">
-      <div class="brand__info">
-        <p><strong>LENNY&rsquo;S SPORTS CLUB</strong> is an elevated sports bar built for the modern fan, pairing a best-in-class viewing experience with a seamless sports-betting environment.</p>
-      </div>
-      <span class="brand__link">COMING SOON</span>
+
+<header class="wrap wrap--wide masthead" data-masthead>
+  <a class="masthead__logo" href="/" aria-label="Seventy Hospitality home"><img src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72"></a>
+  <nav class="nav label" aria-label="Main">
+    <a href="#brands">Brands</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- data-speed: playback speed. data-words: the phrases the headline rotates through. -->
+  <section class="hero">
+    <video class="hero__video" data-hero-video data-speed="0.7" src="assets/video/landing.mp4" poster="assets/video/landing-poster.webp" muted loop playsinline preload="none" width="1920" height="1080" aria-hidden="true" tabindex="-1"></video>
+    <div class="wrap wrap--wide hero__inner">
+      <h1 class="hero__title" data-reveal aria-label="Home to the third spaces you keep coming back to."><span aria-hidden="true">Home to the <em class="foil hero__word" data-words="third spaces, racket club, popcorn chicken, sports bar">third spaces</em><br>you keep coming back to</span></h1>
+      <span class="label hero__place">New York City</span>
     </div>
-  </main>
-</div>
+  </section>
+
+  <section id="story" class="wrap story">
+    <p class="story__lead" data-reveal>Seventy Hospitality is a New&nbsp;York hospitality group behind a growing collection of restaurants, bars, and community spaces, with services spanning sports offerings, private events, and professional development.</p>
+    <p class="text" data-reveal style="--d:1">We create, invest in and operate places with a clear point of view. Partnering with founders, we build brands that foster community, bridge cultures and deliver hospitality worth coming back for.</p>
+  </section>
+
+  <section id="brands" class="wrap portfolio">
+    <span class="label section-label" data-reveal>The portfolio</span>
+    <div class="portfolio__grid">
+      <article class="brand" data-reveal>
+        <div class="brand__media">
+          <img class="brand__img" src="assets/img/club70-1000.webp" srcset="assets/img/club70-560.webp 560w, assets/img/club70-1000.webp 1000w" sizes="(max-width: 1200px) 49vw, 25vw" alt="Club 70 lounge with red velvet curtains and striped armchairs" width="1000" height="1250" loading="lazy">
+          <img class="brand__logo brand__logo--club70" src="assets/svg/club70.svg" alt="" width="242" height="82" loading="lazy">
+        </div>
+        <div class="brand__row">
+          <h3 class="brand__name"><a href="https://club70.com" target="_blank" rel="noopener">Club&nbsp;70</a></h3>
+          <span class="label">Long Island City</span>
+        </div>
+        <p class="brand__desc">Our flagship: a members-only racket club with courts for badminton, pickleball and tennis, plus a lounge and bar.</p>
+      </article>
+      <article class="brand" data-reveal style="--d:1">
+        <div class="brand__media">
+          <img class="brand__img" src="assets/img/yumpling-1400.webp" srcset="assets/img/yumpling-900.webp 900w, assets/img/yumpling-1400.webp 1400w" sizes="(max-width: 640px) 92vw, (max-width: 1200px) 54vw, 46vw" alt="Yumpling pork chop bento" width="1400" height="933" loading="lazy">
+          <img class="brand__logo brand__logo--yumpling" src="assets/svg/yumpling.svg" alt="" width="122" height="70" loading="lazy">
+        </div>
+        <div class="brand__row">
+          <h3 class="brand__name"><a href="https://yumpling.com" target="_blank" rel="noopener">Yumpling</a></h3>
+          <span class="label">New&nbsp;York</span>
+        </div>
+        <p class="brand__desc">The first Taiwanese fast-casual concept born in New&nbsp;York, rooted in family recipes and known for its popcorn chicken.</p>
+      </article>
+      <article class="brand" data-reveal style="--d:2">
+        <div class="brand__media">
+          <img class="brand__img" src="assets/img/killgreen-960.webp" srcset="assets/img/killgreen-520.webp 520w, assets/img/killgreen-960.webp 960w" sizes="(max-width: 640px) 46vw, (max-width: 1200px) 48vw, 25vw" alt="A pale green cocktail and a clay teapot on a dark wooden bar" width="960" height="1280" loading="lazy">
+          <span class="brand__logo brand__logo--killgreen" aria-hidden="true">Killgreen</span>
+        </div>
+        <div class="brand__row">
+          <h3 class="brand__name">Killgreen</h3>
+          <span class="label">Long Island City</span>
+        </div>
+        <p class="brand__desc">A tea-forward cocktail bar named after shāqīng, the tea-making step that locks in a leaf&rsquo;s flavor at its peak.</p>
+      </article>
+      <article class="brand" data-reveal style="--d:3">
+        <div class="brand__media">
+          <img class="brand__img brand__img--top" src="assets/img/lennys-651.webp" srcset="assets/img/lennys-440.webp 440w, assets/img/lennys-651.webp 651w" sizes="(max-width: 640px) 46vw, (max-width: 1200px) 48vw, 25vw" alt="Sports bar with a wall of screens" width="651" height="993" loading="lazy">
+          <img class="brand__logo brand__logo--lennys" src="assets/svg/lennys.svg" alt="" width="158" height="70" loading="lazy">
+        </div>
+        <div class="brand__row">
+          <h3 class="brand__name">Lenny&rsquo;s Sports Club</h3>
+          <span class="label">Brooklyn</span>
+        </div>
+        <p class="brand__desc">An elevated sports bar built for the modern fan, with a best-in-class viewing experience for every big game.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="business" class="wrap offers">
+    <span class="label section-label" data-reveal>Our business</span>
+    <ol class="offers__grid">
+      <li class="offer" data-reveal>
+        <span class="label offer__num" aria-hidden="true">01</span>
+        <h3 class="offer__name">Restaurants &amp; bars</h3>
+        <p class="offer__desc">We create and run our own restaurants and bars, from fast-casual counters to cocktail lounges.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:1">
+        <span class="label offer__num" aria-hidden="true">02</span>
+        <h3 class="offer__name">Clubs &amp; membership</h3>
+        <p class="offer__desc">Membership clubs that bring racket sports, social space and programming together under one roof.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:2">
+        <span class="label offer__num" aria-hidden="true">03</span>
+        <h3 class="offer__name">Private dining &amp; events</h3>
+        <p class="offer__desc">Catering, buyouts and private events across our venues, from office lunches to full-house celebrations.</p>
+      </li>
+      <li class="offer" data-reveal>
+        <span class="label offer__num" aria-hidden="true">04</span>
+        <h3 class="offer__name">Design &amp; consulting</h3>
+        <p class="offer__desc">Concept, interiors and brand design, done in house and offered to partners opening their own spaces.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:1">
+        <span class="label offer__num" aria-hidden="true">05</span>
+        <h3 class="offer__name">Investment &amp; development</h3>
+        <p class="offer__desc">Capital and construction expertise to take a founder&rsquo;s concept from site search to opening night.</p>
+      </li>
+      <li class="offer" data-reveal style="--d:2">
+        <span class="label offer__num" aria-hidden="true">06</span>
+        <h3 class="offer__name">Professional development</h3>
+        <p class="offer__desc">Training and clear paths to grow, so our people can build lasting careers in hospitality.</p>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap wrap--wide">
+    <div class="footer__inner">
+      <span class="label">&copy; 2026 Seventy Hospitality, All Rights Reserved</span>
+      <nav class="label footer__links" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/hero.js?v=58"></script>
+<script src="assets/motion.js?v=58"></script>
 </body>
 </html>
