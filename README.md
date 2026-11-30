@@ -5,7 +5,7 @@ The Seventy Hospitality website. It's static HTML, CSS and a little vanilla Java
 ```
 ├── index.html      # Home: hero video, who we are, brands, what we offer
 ├── about.html      # About: our story, values, mission, team
-├── contact.html    # Contact: form, email and media kit
+├── contact.html    # Contact: form and email
 ├── terms.html      # Terms of Use (covers the site and the Club 70 app)
 ├── privacy.html    # Privacy Policy (covers the site and the Club 70 app)
 ├── team.html       # Redirects to about.html#team (kept so old links work)
