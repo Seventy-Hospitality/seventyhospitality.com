@@ -32,7 +32,15 @@ From the repo root:
 python3 serve.py
 ```
 
-Then open http://localhost:8000. Refresh the browser after you save a change. To use another port: `python3 serve.py 8001`.
+Then open http://localhost:8000. After you save a change, refresh the browser; there's no need to restart. To use another port: `python3 serve.py 8001`.
+
+To stop the server, press `Ctrl+C` in its terminal (not `Ctrl+Z`, which pauses it and keeps the port). Run `python3 serve.py` to start it again. You only need to restart if you change `serve.py`.
+
+If it says "Address already in use", or you can't find its terminal, stop whatever is using the port, then start again:
+
+```bash
+lsof -ti tcp:8000 -sTCP:LISTEN | xargs kill
+```
 
 Page links have no `.html` (`/about`, not `about.html`). GitHub Pages serves `about.html` at `/about` by itself, and `serve.py` does the same locally. A plain `python3 -m http.server` doesn't, so links would show "File not found". `npx serve .` also works.
 
