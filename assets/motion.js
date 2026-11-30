@@ -1,31 +1,23 @@
-// Shared page motion: scroll reveals, the sticky header's backing and lit-up headings.
-
-// Fade content up as it scrolls into view (once each). Mark elements with data-reveal;
-// style="--d:N" staggers them by N steps.
+// Fade [data-reveal] content up as it scrolls into view (once each); style="--d:N" staggers it by N steps.
 (function () {
   var items = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('is-in'); });
-    return;
-  }
+  var show = function (el) { el.classList.add('is-in'); };
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -12% 0px' });
   items.forEach(function (el) {
-    // Anything already on screen at load (like text at the bottom of a full-screen hero) shows right away,
-    // even if it sits below the trigger line.
-    if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('is-in'); return; }
-    io.observe(el);
+    // Anything on screen at load shows right away, even below the trigger line.
+    if (el.getBoundingClientRect().top < window.innerHeight) show(el);
+    else io.observe(el);
   });
 
-  // At the very bottom the last items (the footer) can't scroll past the trigger line, so show them.
-  window.addEventListener('scroll', function () {
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      items.forEach(function (el) { el.classList.add('is-in'); });
-    }
-  }, { passive: true });
+  // At the very bottom the last items can't scroll past the trigger line, so show them.
+  var footer = document.querySelector('.footer');
+  if (footer) new IntersectionObserver(function (entries, end) {
+    if (entries[entries.length - 1].isIntersecting) { items.forEach(show); end.disconnect(); }
+  }, { threshold: .9 }).observe(footer);
 })();
 
 // Give the sticky header a backing once the page has scrolled.
@@ -37,9 +29,24 @@
   onScroll();
 })();
 
-// Light up [data-light] headings word by word once they've scrolled well into view (their top past 60% of
-// the screen), so the reader is there to see it. Each word (an <em> counts as one) gets a stagger step;
-// the CSS does the fade.
+// Mark the table of contents link for the current section.
+(function () {
+  var links = document.querySelectorAll('[data-toc] a');
+  if (!links.length) return;
+  var mark = function (id) {
+    links.forEach(function (a) {
+      if (a.hash === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  mark(links[0].hash.slice(1));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+  }, { rootMargin: '-40% 0px -60% 0px' });
+  links.forEach(function (a) { io.observe(document.querySelector(a.hash)); });
+})();
+
+// Light up [data-light] headings word by word (an <em> counts as one) once their top passes 60% of the screen.
 (function () {
   var heads = document.querySelectorAll('[data-light]');
   if (!heads.length) return;
@@ -62,10 +69,6 @@
       }
     });
   });
-  if (!('IntersectionObserver' in window)) {
-    heads.forEach(function (h) { h.classList.add('is-lit'); });
-    return;
-  }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('is-lit'); io.unobserve(e.target); }

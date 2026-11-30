@@ -1,13 +1,14 @@
-/* Seventy Hospitality: styles for every page (home, about, terms, privacy). */
+/* Seventy Hospitality: styles for every page (home, about, contact, terms, privacy). */
 
 :root {
   --ink: #121A14;        /* page background */
   --ink-deep: #0E1510;   /* behind photos */
   --cream: #ECE9DF;      /* headings, links */
   --sage: #C9D1AE;       /* current page, hovers */
-  --gold: #D4B36C;       /* gold accent: foil italic words, legal links */
-  --gold-deep: #9E7A38;
-  --gold-light: #F6E3A8;
+  --accent: #CDBB96;     /* champagne: foil italic words, doorways, form, legal links */
+  --accent-rgb: 205 187 150;
+  --accent-deep: #94825F;
+  --accent-light: #FAF1DD;
   --muted: #C4C9BC;      /* body copy */
   --quiet: #A9B3A1;      /* labels, small print, card copy */
   --line: rgba(236, 233, 223, .12);
@@ -17,7 +18,7 @@
   --body: "Manrope", "Helvetica Neue", Arial, sans-serif;
 
   --gutter: 44px;          /* header and footer edges */
-  --content-gutter: 154px; /* page content sits further in than the header */
+  --content-gutter: 104px; /* page content sits further in than the header */
   --section: 200px;        /* space below each section */
   --max: 1680px;
   --header-h: 72px;
@@ -53,16 +54,37 @@ p { text-wrap: pretty; }   /* no one-word last line */
   color: var(--quiet);
 }
 
-/* Label on the left, content on the right; stacks when narrow. */
-.split { display: flex; flex-wrap: wrap; gap: 28px 64px; padding-bottom: var(--section); }
-.split__label { flex: 0 1 240px; padding-top: 12px; }   /* level with the first line of a section title */
-.split__body { flex: 1 1 640px; min-width: 0; }
-
 .section-title { max-width: 760px; font-size: 40px; line-height: 1.2; letter-spacing: -.015em; }
 /* Small label above a section's grid (no heading). */
 .section-label { display: block; margin-bottom: 28px; }
 /* Light body copy under a heading. */
 .text { max-width: 560px; font-size: 15px; line-height: 1.85; font-weight: 300; color: var(--muted); }
+
+/* ---------- Divider ---------- */
+
+/* A hand-drawn line (SVG mask). In a list, the first line starts with a doorway and the last one ends with it.
+   To add it somewhere: put the selector in these lists and leave 24px of room at the top. */
+.offer, .person, .contact__list, .footer__inner { position: relative; }
+.offer::before, .person::before, .contact__list::before, .footer__inner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  background: rgba(236, 233, 223, .34);
+  -webkit-mask: url(svg/rule-line.svg) 0 0 / 100% 24px no-repeat;
+  mask: url(svg/rule-line.svg) 0 0 / 100% 24px no-repeat;
+}
+:is(.offer, .person):is(:first-child, :last-child)::before {
+  background: linear-gradient(90deg, var(--accent) 32px, rgba(236, 233, 223, .34) 110px);
+  -webkit-mask: url(svg/rule-door.svg) 0 0 / 48px 24px no-repeat, url(svg/rule-line.svg) 48px 0 / calc(100% - 48px) 24px no-repeat;
+  mask: url(svg/rule-door.svg) 0 0 / 48px 24px no-repeat, url(svg/rule-line.svg) 48px 0 / calc(100% - 48px) 24px no-repeat;
+}
+/* Flipped, so the last door is at the right-hand end. */
+:is(.offer, .person):last-child::before { transform: scaleX(-1); }
+/* Drawn in as its item scrolls in. */
+.js :is(.offer, .person)[data-reveal]::before { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease) calc(var(--d, 0) * 140ms + 200ms); }
+.js :is(.offer, .person):last-child[data-reveal]::before { clip-path: inset(0 0 0 100%); }
+.js :is(.offer, .person)[data-reveal].is-in::before { clip-path: inset(0); }
 
 /* ---------- Motion ---------- */
 
@@ -75,26 +97,21 @@ p { text-wrap: pretty; }   /* no one-word last line */
   transition-delay: calc(var(--d, 0) * 140ms);
 }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
-/* Heading that lights up word by word once it's well into view: motion.js wraps each word (an <em> counts
-   as one), numbers it --i, and adds .is-lit; each word then fades up 110ms after the one before. */
-.js [data-light] .lw { opacity: .16; transition: opacity .7s ease; transition-delay: calc(var(--i, 0) * 110ms); }
+/* motion.js wraps each word in .lw, numbers it --i, and adds .is-lit to the heading. */
+.js [data-light] .lw { opacity: .16; transition: opacity .7s ease calc(var(--i, 0) * 110ms), background-position 1.4s var(--ease); }
 .js [data-light].is-lit .lw { opacity: 1; }
-/* Photos ease in very slightly on hover. */
-.zoom { overflow: hidden; background: var(--ink-deep); }
-.zoom__img { transition: transform 1.2s var(--ease); }
-.zoom:hover .zoom__img, .brand:hover .zoom__img { transform: scale(1.03); }
 
-/* ---------- Gold foil accent ---------- */
+/* ---------- Metallic foil accent ---------- */
 
-/* Italic accent words in headings: a gold gradient clipped to the text, with a bright band parked off to
-   the left. Hovering the heading (or brand card) slides that band across the word, like light catching foil. */
+/* A metallic gradient clipped to the text; hovering the heading slides it across, like light catching metal. */
 .foil {
   font-family: var(--italic);
   font-style: italic;
   font-size: .94em;
   background-image: linear-gradient(105deg,
-    var(--gold-deep) 0%, var(--gold) 22%, #E9CF8C 34%, var(--gold) 44%, var(--gold-deep) 58%,
-    var(--gold) 70%, #FFF4CF 78%, var(--gold-light) 81%, var(--gold) 86%, var(--gold-deep) 100%);
+    var(--accent) 0%, var(--accent-light) 7%, var(--accent) 12%, var(--accent-deep) 18%, var(--accent) 22%,
+    var(--accent-light) 28%, var(--accent) 34%, var(--accent-deep) 46%, var(--accent) 56%, var(--accent-deep) 66%,
+    var(--accent) 72%, #FFFFFF 80%, var(--accent-light) 83%, var(--accent-deep) 89%, var(--accent) 94%, var(--accent-light) 100%);
   background-size: 300% 100%;
   background-position: 0% 0;
   -webkit-background-clip: text;
@@ -104,11 +121,12 @@ p { text-wrap: pretty; }   /* no one-word last line */
   color: transparent;
   -webkit-text-fill-color: transparent;
   text-shadow: none;
-  padding-right: .08em;            /* room for the italic's overhang so the last letter isn't clipped */
-  margin-right: -.08em;            /* ...without adding a visible gap after the word */
+  /* The gradient only paints inside the word's box: pad it for tails and overhangs, without moving the layout. */
+  padding: .25em .12em;
+  margin: -.25em -.12em;
   transition: opacity .5s ease, transform .5s ease, background-position 1.4s var(--ease);
 }
-:is(h1, h2, .brand):hover .foil { background-position: 100% 0; }
+:is(h1, h2):hover .foil { background-position: 100% 0; }
 
 /* ---------- Header ---------- */
 
@@ -116,7 +134,6 @@ p { text-wrap: pretty; }   /* no one-word last line */
   position: sticky;
   top: 0;
   z-index: 10;
-  /* Logo on the left, links on the right. */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -124,12 +141,10 @@ p { text-wrap: pretty; }   /* no one-word last line */
   min-height: var(--header-h);
   border-bottom: 1px solid transparent;
   transition: background-color .4s ease, box-shadow .4s ease;
-  /* Paint the backing edge to edge, even past the max width. */
+  /* The backing paints edge to edge, past the max width, without sideways scroll. */
   box-shadow: 0 0 0 100vmax transparent;
   clip-path: inset(0 -100vmax);
 }
-/* Once scrolled: a backing, and a hairline edge to edge. The border image is stretched outward, which
-   paints past the max width without making the page scroll sideways. */
 .masthead.is-scrolled {
   background: rgba(18, 26, 20, .86);
   box-shadow: 0 0 0 100vmax rgba(18, 26, 20, .86);
@@ -146,61 +161,63 @@ p { text-wrap: pretty; }   /* no one-word last line */
 
 /* ---------- Hero (home) ---------- */
 
-/* The slideshow is dimmed into the page colour and slides up under the transparent sticky header. */
+/* Sits up under the transparent sticky header. */
 .hero {
   position: relative;
-  height: clamp(540px, 76vh, 760px);
+  height: 100svh;
+  min-height: 460px;
   margin-top: calc(var(--header-h) * -1);
   overflow: hidden;
 }
-.slides { position: absolute; inset: 0; opacity: .3; }
-.slides img {
+.hero__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
+  opacity: .4;
   filter: saturate(.85);
-  transition: opacity 1.4s ease;
 }
-.slides img.is-active { opacity: 1; }
-/* Fade the bottom into the page, so the photo has no edge. */
+/* Fade the bottom into the page, so the video has no edge. */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--ink) 0%, rgba(18, 26, 20, .6) 16%, rgba(18, 26, 20, 0) 45%);
+  background: linear-gradient(to top, var(--ink) 0%, rgba(18, 26, 20, .7) 25%, rgba(18, 26, 20, 0) 55%);
   pointer-events: none;
 }
 .hero__inner {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: flex-end;        /* for browsers without "last baseline" */
+  align-items: last baseline;
+  gap: 32px;
   height: 100%;
+  padding-bottom: 75px;
 }
 .hero__title {
-  font-size: 62px;
-  line-height: 54px;
+  font-size: 50px;
+  line-height: 56px;
   letter-spacing: -.015em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, .25);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
 }
 .hero__word { display: inline-block; letter-spacing: -.02em; }
 .hero__word.is-out { opacity: 0; transform: translateY(14px); }
-.hero__place {
-  position: absolute;
-  z-index: 1;   /* above the fade */
-  right: var(--gutter);
-  bottom: 32px;
-  color: var(--cream);
-  opacity: .75;
-}
+.hero__place { flex-shrink: 0; opacity: .75; color: var(--cream); }
 
 /* ---------- Who we are (home) ---------- */
 
-.story { display: flex; flex-direction: column; gap: 26px; padding-block: 96px 176px; }
+/* Fills a screen; the top padding allows for the sticky header. */
+.story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + 64px) 64px;
+}
 .story__lead {
   max-width: 680px;
   font-family: var(--display);
@@ -218,16 +235,31 @@ p { text-wrap: pretty; }   /* no one-word last line */
   gap: 56px 20px;
 }
 .brand { position: relative; display: flex; flex-direction: column; gap: 18px; }
-.brand__media { position: relative; aspect-ratio: 3 / 4; }
+.brand__media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--ink-deep); }
 .brand__img { width: 100%; height: 100%; object-fit: cover; }
 .brand__img--top { object-position: 50% 20%; }
 /* Even scrim, so the logo reads on any photo. */
-.brand__media:has(.brand__logo)::after {
+.brand__media::before {
   content: "";
   position: absolute;
   inset: 0;
   background: rgba(13, 19, 15, .26);
 }
+/* A pane of glass over the photo. */
+.brand__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .02) 32%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .04) 100%),
+    rgba(13, 19, 15, .3);   /* frost colour */
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.1);
+  backdrop-filter: blur(1.5px) saturate(1.1);
+  transition: opacity .7s var(--ease);
+}
+/* Cards that link to a site: the glass clears on hover. */
+.brand:has(a):hover .brand__media::after,
+.brand:has(a:focus-visible) .brand__media::after { opacity: 0; }
 .brand__logo {
   position: absolute;
   top: 50%;
@@ -239,8 +271,8 @@ p { text-wrap: pretty; }   /* no one-word last line */
 .brand__logo--club70 { width: 42%; }
 .brand__logo--yumpling { width: 30%; }
 .brand__logo--lennys { width: 36%; }
-/* Stand-in until the brand has a photo. */
-.brand__media--blank { display: grid; place-items: center; font-size: 40px; }
+/* Killgreen has no logo file yet: its name in a Chinese brush face. */
+.brand__logo--killgreen { font-family: "Liu Jian Mao Cao", cursive; font-size: 34px; line-height: 1; color: #fff; }
 .brand__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
 .brand__name { font-size: 20px; line-height: 1.1; }
 .brand__name a::after { content: ""; position: absolute; inset: 0; z-index: 2; }   /* whole card opens the brand's site */
@@ -248,7 +280,6 @@ p { text-wrap: pretty; }   /* no one-word last line */
 
 /* ---------- Our business (home) ---------- */
 
-/* A numbered list, 3 × 2, each item under a hairline. */
 .offers { padding-bottom: var(--section); }
 .offers__grid {
   display: grid;
@@ -262,8 +293,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
   grid-template-columns: 40px 1fr;
   align-content: start;
   gap: 10px 8px;
-  padding: 22px 0 32px;
-  border-top: 1px solid var(--line);
+  padding: 46px 0 44px;
 }
 .offer__num { grid-row: span 2; padding-top: 6px; }
 .offer__name { font-size: 20px; line-height: 1.25; }
@@ -271,16 +301,32 @@ p { text-wrap: pretty; }   /* no one-word last line */
 
 /* ---------- About page ---------- */
 
-/* Our story: the page's opening statement, then the photo of where it started. */
-.intro { display: flex; flex-direction: column; gap: 32px; padding-block: calc(200px - var(--header-h)) 96px; }
-.intro__title { max-width: 1040px; font-size: 60px; line-height: 1.1; letter-spacing: -.022em; }
-.intro__text { max-width: 600px; margin-top: 8px; font-size: 17px; line-height: 1.8; }
-.place { padding-bottom: var(--section); }
-.place__media { aspect-ratio: 21 / 8; }
+/* Table of contents on the left, sections ("chapters") on the right. */
+.chapters { display: grid; grid-template-columns: 176px minmax(0, 1fr); column-gap: 64px; padding-top: calc(200px - var(--header-h)); }
+.toc { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
+.toc ol { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.toc a { display: flex; align-items: center; color: var(--quiet); transition: color .4s ease; }
+/* A short rule grows in beside the current section. */
+.toc a::before {
+  content: "";
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width .5s var(--ease), margin-right .5s var(--ease);
+}
+.toc a:hover { color: var(--cream); }
+.toc a[aria-current] { color: var(--sage); }
+.toc a[aria-current]::before { width: 20px; margin-right: 12px; }
+.chapter { padding-bottom: var(--section); }
+.chapter__label { display: block; margin-bottom: 28px; }
+
+.intro__title { max-width: 1000px; font-size: 40px; line-height: 1.1; letter-spacing: -.022em; }
+.intro__text { max-width: 600px; margin-top: 40px; font-size: 15px; line-height: 1.8; }
+.place { margin-top: 50px; }
+.place__media { aspect-ratio: 21 / 8; background: var(--ink-deep); }
 .place__media img { width: 100%; height: 100%; object-fit: cover; }
 .place__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 16px; }
 
-/* Our values: a bento row: wide photo card | two stacked text cards | tall photo card. */
 .values .section-title { margin-bottom: 40px; }
 .values__grid {
   display: grid;
@@ -305,7 +351,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
 }
 .value__name { margin-top: 6px; font-size: 22px; line-height: 1.2; }
 .value__desc { max-width: 44ch; font-size: 13px; line-height: 1.75; font-weight: 300; color: var(--quiet); }
-/* Photo filling the rest of a tall card below its text, edge to edge, its top fading into the card. */
+/* Photo filling the rest of the card, its top fading in. */
 .value__media { flex: 1 1 auto; min-height: 240px; margin: 24px calc(var(--pad) * -1) calc(var(--pad) * -1); }
 .value__media img {
   width: 100%;
@@ -321,24 +367,20 @@ p { text-wrap: pretty; }   /* no one-word last line */
 
 .mission .section-title { max-width: 820px; margin-bottom: 32px; }
 
-/* Team: one row per person: portrait, name and role, bio. */
 .team .section-title { margin-bottom: 48px; }
-.team__list { border-bottom: 1px solid var(--line); }
 .person {
   display: grid;
   grid-template-columns: 64px minmax(200px, 1fr) minmax(0, 1.5fr);
   align-items: start;
   gap: 8px 32px;
-  padding: 32px 0;
-  border-top: 1px solid var(--line);
+  padding: 52px 0 36px;
 }
-/* Portrait: the SVG drawing is a mask over a solid colour, so its colour comes from CSS. */
+/* The drawing is a mask over a solid colour. */
 .person__art {
-  --portrait-color: white;
+  --portrait-color: #f6eede;
   width: 64px;
   height: 64px;
   background: var(--portrait-color);
-  opacity: .8;
   -webkit-mask: left bottom / contain no-repeat;
   mask: left bottom / contain no-repeat;
 }
@@ -346,29 +388,146 @@ p { text-wrap: pretty; }   /* no one-word last line */
 .person__who .label { line-height: 1.6; }
 .person__name { font-size: 24px; line-height: 1.15; transition: color .4s ease; }
 .person:hover .person__name { color: var(--sage); }
-.person__bio { max-width: 52ch; padding-top: 8px; font-size: 13px; line-height: 1.75; font-weight: 300; color: var(--quiet); }
+.person__bio { max-width: 52ch; padding-top: 8px; font-size: 13px; line-height: 1.75; font-weight: 300; color: var(--muted); }
 
-/* ---------- Press (home, about) ---------- */
+/* ---------- Contact page ---------- */
 
-.press { padding-bottom: 180px; }
-.press .split__label { padding-top: 2px; }
-/* Email and media kit side by side: small key above an underlined link. */
-.press__items { display: flex; flex-wrap: wrap; gap: 28px 88px; }
-.press__item { display: flex; flex-direction: column; gap: 10px; }
-.press__key { font-size: 11px; color: var(--quiet); }
-.press__link {
-  align-self: flex-start;
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(236, 233, 223, .18);
-  font-size: 15px;
-  color: var(--cream);
-  transition: color .2s, border-color .2s;
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 120px;
+  padding-block: calc(190px - var(--header-h)) var(--section);
 }
-a.press__link[href]:hover { color: var(--sage); border-color: var(--sage); }
+.contact__intro { display: flex; flex-direction: column; gap: 32px; }
+.contact__text { max-width: 460px; font-size: 17px; line-height: 1.8; }
+.contact__list {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: baseline;
+  row-gap: 22px;
+  margin: 0;
+  padding-top: 52px;
+  font-size: 15px;
+}
+.contact__list dd { margin: 0; overflow-wrap: anywhere; }
+.contact__place { margin-top: auto; }   /* at the foot of the column, level with the form */
+.contact__panel { padding: 48px; border: 1px solid rgba(236, 233, 223, .1); }
+
+.underline {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .6s var(--ease), color .3s;
+}
+.underline:hover, .underline:focus-visible { background-size: 100% 1px; }
+
+.form { display: flex; flex-direction: column; gap: 40px; }
+.form[hidden], .sent[hidden] { display: none; }
+.form__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.field { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field legend { padding: 0; margin-bottom: 14px; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 8px 0 14px;
+  font: 300 15px/1.6 var(--body);
+  color: var(--cream);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(236, 233, 223, .2);
+  border-radius: 0;
+  outline: none;
+  resize: none;
+  transition: border-color .3s;
+}
+.field input:focus, .field textarea:focus { border-color: var(--accent); }
+.field ::placeholder { color: rgba(196, 201, 188, .45); opacity: 1; }
+/* Keep autofilled fields on the page colour. */
+.field input:-webkit-autofill { -webkit-text-fill-color: var(--cream); box-shadow: 0 0 0 100px var(--ink) inset; }
+
+/* Topic pills: radio buttons underneath. */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: block;
+  padding: 9px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid rgba(236, 233, 223, .18);
+  border-radius: 999px;
+  transition: color .3s, background-color .3s, border-color .3s;
+}
+.chip:hover span { border-color: rgb(var(--accent-rgb) / .6); }
+.chip input:checked + span { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+.chip input:focus-visible + span { outline: 1px solid var(--sage); outline-offset: 3px; }
+
+.form__error { flex: 1 1 200px; font-size: 12px; line-height: 1.6; color: #E7A48F; }
+.form__error:not([hidden]) + .form__alt { display: none; }   /* takes its place */
+.form__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-top: 8px; }
+.form__alt { font-size: 12px; font-weight: 300; color: var(--quiet); }
+.send, .button {
+  font: 500 10px/1.4 var(--body);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color .3s, border-color .3s, color .3s, opacity .3s;
+}
+.send { padding: 18px 28px; color: var(--ink); background: var(--cream); border: 0; }
+.send:hover { background: #fff; }
+.send:disabled { opacity: .6; cursor: default; }
+.button { align-self: flex-start; margin-top: 12px; padding: 12px 18px; color: var(--cream); background: none; border: 1px solid rgba(236, 233, 223, .22); }
+.button:hover { color: var(--accent); border-color: var(--accent); }
+.send:focus-visible, .button:focus-visible { outline: 1px solid var(--sage); outline-offset: 4px; }
+.sent { display: flex; flex-direction: column; justify-content: center; gap: 20px; height: 100%; min-height: 520px; }
+.sent__label { color: var(--accent); }
+.sent h2 { outline: none; }   /* focused by script, so it's read out */
+
+/* Desktop: the whole page, footer included, fits one screen without scrolling. */
+@media (min-width: 1001px) {
+  .contact {
+    align-content: center;
+    min-height: calc(100svh - var(--header-h) - 102px);   /* 102px: the footer */
+    padding-block: 24px;
+  }
+  .contact__intro { gap: 24px; }
+  .contact .intro__title { font-size: 48px; }
+  .contact__text { font-size: 16px; line-height: 1.7; }
+  .contact__list { margin-top: -14px; padding-top: 46px; row-gap: 16px; }
+  .contact__panel { padding: 36px; }
+  .form { gap: 26px; }
+  .field { gap: 6px; }
+  .field legend { margin-bottom: 12px; }
+  .field input { padding-bottom: 10px; }
+  .field textarea { height: 104px; }
+  .chips { gap: 8px; }
+  .chip span { padding: 8px 12px; }
+  .form__foot { padding-top: 0; }
+  .send { padding: 16px 24px; }
+  .sent { min-height: 400px; }
+}
+/* Short or narrow laptop screens: tighter still. */
+@media (min-width: 1001px) and (max-height: 760px), (min-width: 1001px) and (max-width: 1200px) {
+  .contact { padding-block: 8px; }
+  .contact__intro { gap: 18px; }
+  .contact .intro__title { font-size: 42px; }
+  .contact__panel { padding: 24px 28px; }
+  .form { gap: 18px; }
+  .field input { padding-block: 4px 8px; }
+  .field textarea { height: 72px; padding-block: 4px 8px; }
+  .sent { min-height: 0; }
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .contact { gap: 48px; }
+  .contact .intro__title { font-size: 38px; }
+  .chips { gap: 6px; }
+  .chip span { padding-inline: 9px; font-size: 11px; }
+  .form__alt { display: none; }   /* no room beside the button; the address is on the left too */
+  .send { margin-left: auto; }
+}
 
 /* ---------- Legal pages (Terms, Privacy) ---------- */
 
-/* Centred section header: small label above the heading, no left-hand column. */
 .center-head {
   display: flex;
   flex-direction: column;
@@ -385,7 +544,6 @@ a.press__link[href]:hover { color: var(--sage); border-color: var(--sage); }
   letter-spacing: -.02em;
 }
 .legal__date { font-size: 14px; color: var(--quiet); }
-/* One readable column of long-form text. */
 .legal__body {
   max-width: 720px;
   margin-inline: auto;
@@ -406,9 +564,9 @@ a.press__link[href]:hover { color: var(--sage); border-color: var(--sage); }
 .legal__body li + li { margin-top: 10px; }
 .legal__body strong { font-weight: 500; color: var(--cream); }
 .legal__body a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(212, 179, 108, .45);
+  text-decoration-color: rgb(var(--accent-rgb) / .45);
   text-underline-offset: 3px;
 }
 .legal__body a:hover { text-decoration-color: currentColor; }
@@ -421,68 +579,92 @@ a.press__link[href]:hover { color: var(--sage); border-color: var(--sage); }
   gap: 16px;
   justify-content: space-between;
   align-items: center;
-  padding: 26px 0 34px;
-  border-top: 1px solid rgba(236, 233, 223, .1);
+  padding: 54px 0 34px;
 }
-.footer__logo { width: auto; height: 11px; opacity: .7; }
+.footer__links { display: flex; gap: 32px; }
 .footer a { color: var(--quiet); }
 .footer a:hover { color: var(--cream); }
 
 /* ---------- Narrow screens ---------- */
 
+@media (max-width: 1400px) {
+  .brand__row { flex-direction: column; }
+}
+
 @media (max-width: 1320px) {
-  /* Narrower content: the bento's three columns would be too thin beside the label. */
+  .contact { gap: 72px; }
+  .contact__list { grid-template-columns: 110px 1fr; }
   .values__grid { grid-template-columns: 1fr 1fr; grid-template-areas: "a b" "a c" "d d"; }
   .value--d .value__media { height: 320px; }
   .value--d .value__media img { object-position: center 68%; }   /* wide crop: hands and food */
 }
 
-@media (max-width: 1400px) {
-  /* Four thin cards: location goes under the name on all of them. */
-  .brand__row { flex-direction: column; }
-}
-
 @media (max-width: 1200px) {
-  :root { --content-gutter: 96px; --section: 160px; }
-  /* Portfolio: four across needs room; below this it goes 2 × 2. */
+  :root { --content-gutter: 44px; --section: 160px; }
   .portfolio__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand__media { aspect-ratio: 4 / 3; }
   .offers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1000px) {
-  :root { --gutter: 24px; --content-gutter: 64px; --section: 128px; }
+  :root { --gutter: 24px; --content-gutter: 24px; --section: 128px; }
   .nav { gap: 24px; }
-  .split__label { flex-basis: 100%; padding-top: 0; }
-  .hero__title { font-size: 50px; line-height: 46px; }
-  .story { padding-bottom: 128px; }
-  .intro { padding-block: 96px 72px; }
-  .intro__title { font-size: 46px; }
+  .hero__title { font-size: 42px; line-height: 48px; }
+  /* Contents become a row under the header. */
+  html:has(.toc) { scroll-padding-top: calc(var(--header-h) + 80px); }
+  .chapters { display: block; padding-top: 0; }
+  .toc {
+    top: var(--header-h);
+    z-index: 9;
+    margin-inline: calc(var(--content-gutter) * -1);
+    padding: 16px var(--content-gutter);
+    background: rgba(18, 26, 20, .94);
+    border-bottom: 1px solid var(--line);
+  }
+  .toc ol { flex-direction: row; gap: 28px; }
+  .toc a[aria-current]::before { width: 0; margin-right: 0; }
+  .chapters__body { padding-top: 72px; }
+  .place { margin-top: 72px; }
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 72px; padding-top: 96px; }
   .place__media { aspect-ratio: 16 / 8; }
   .section-title { font-size: 36px; }
   .legal__title { font-size: 52px; }
-  .press { padding-bottom: 128px; }
 }
 
 @media (max-width: 640px) {
-  /* Header: one row, smaller logo and tighter links. Content keeps a simple side margin. */
   :root { --gutter: 16px; --content-gutter: 24px; --section: 96px; --header-h: 60px; }
-  .nav { gap: 14px; }
+  .masthead { gap: 12px; }
+  .masthead__logo img { height: min(13px, 3.33vw); }
+  .nav { gap: min(14px, 3vw); }
   .nav.label { letter-spacing: .16em; }
-  .hero { height: clamp(460px, 72svh, 640px); }
-  /* Scales with the screen so the longest word ("dumpling spot") still fits on its line. */
-  .hero__title { font-size: min(36px, 8vw); line-height: 1.05; }
-  .hero__place { right: auto; left: var(--content-gutter); bottom: 24px; }
-  .story { padding-block: 64px 96px; }
+  /* Scales with the screen so the longest word ("popcorn chicken") still fits on its line. */
+  .hero__title { font-size: min(32px, 7vw); line-height: 1.2; }
+  .footer .label { font-size: min(10px, 2.6vw); letter-spacing: .1em; }   /* copyright on one line */
+  .hero__video { object-position: calc(50% + 100px) 50%; }
+  .hero__inner { flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; padding-bottom: 0; }
   .story__lead { font-size: 23px; }
   .portfolio__grid { gap: 40px 16px; }
   .brand { gap: 14px; }
   .brand__media { aspect-ratio: 3 / 4; }
-  .brand__media--blank { font-size: 28px; }
+  .brand__logo--killgreen { font-size: 26px; }
   .brand .label { font-size: 9px; letter-spacing: .16em; line-height: 1.5; }
   .brand__desc { margin-top: -4px; line-height: 1.6; }
   .offers__grid { grid-template-columns: 1fr; }
-  .intro { gap: 24px; padding-block: 64px 48px; }
+  .toc ol { justify-content: space-between; gap: 12px; }
+  .toc.label { letter-spacing: .16em; }
+  .chapters__body { padding-top: 56px; }
+  .chapter__label { margin-bottom: 24px; }
+  .place { margin-top: 48px; }
+  .contact { gap: 56px; padding-top: 56px; }
+  .contact__intro { gap: 24px; }
+  .contact__text { font-size: 16px; }
+  .contact__list { grid-template-columns: 92px 1fr; margin-top: -14px; }
+  .contact__panel { padding: 28px 20px; }
+  .form { gap: 32px; }
+  .form__pair { grid-template-columns: 1fr; }
+  .field input, .field textarea { font-size: 16px; }   /* 16px stops iPhones zooming in on focus */
+  .send { width: 100%; }
+  .sent { min-height: 360px; }
   .intro__title { font-size: 34px; line-height: 1.14; }
   .intro__text { font-size: 16px; }
   .place__media { aspect-ratio: 3 / 2; }
@@ -490,12 +672,8 @@ a.press__link[href]:hover { color: var(--sage); border-color: var(--sage); }
   .values__grid { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d"; }
   .value { --pad: 24px; }
   .team .section-title { margin-bottom: 36px; }
-  /* Bio drops under the name. */
-  .person { grid-template-columns: 64px 1fr; gap: 8px 20px; padding: 28px 0; }
+  .person { grid-template-columns: 64px 1fr; gap: 8px 20px; padding: 48px 0 32px; }
   .person__bio { grid-column: 1 / -1; }
-  .press { padding-bottom: 96px; }
-  .press__items { flex-direction: column; }
-  .press__link { overflow-wrap: anywhere; }
   .legal { padding-top: 64px; padding-bottom: 96px; }
   .legal__head { margin-bottom: 48px; }
   .legal__title { font-size: 40px; }

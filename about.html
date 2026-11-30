@@ -9,82 +9,84 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=15">
-  <!-- Lets the CSS hide content that animates in, only when JS is on to reveal it again. -->
+  <link rel="stylesheet" href="assets/site.css?v=50">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="wrap wrap--wide masthead" data-masthead>
-  <a class="masthead__logo" href="index.html" aria-label="Seventy Hospitality home"><img src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72"></a>
+  <a class="masthead__logo" href="/" aria-label="Seventy Hospitality home"><img src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72"></a>
   <nav class="nav label" aria-label="Main">
-    <a href="index.html#brands">Brands</a>
-    <a href="about.html" aria-current="page">About</a>
-    <a href="#press">Contact</a>
+    <a href="/#brands">Brands</a>
+    <a href="/about" aria-current="page">About</a>
+    <a href="/contact">Contact</a>
   </nav>
 </header>
 
-<main>
-  <!-- Our story: the opening statement, then a photo of where it started. -->
-  <section class="wrap intro">
-    <span class="label" data-reveal>Our story</span>
-    <h1 class="intro__title" data-reveal style="--d:1">We started with Club&nbsp;70, a social racket club in Long Island City, because we <em class="foil">craved</em> and <em class="foil">envisioned</em> a space New&nbsp;York didn&rsquo;t yet have.</h1>
-    <p class="text intro__text" data-reveal style="--d:2">We&rsquo;ve followed that same instinct ever since, growing into a family of brands, each one built for people who&rsquo;ll keep coming back. Today we back founders with capital and work beside them day to day, from finding the site and building it out to running the floor.</p>
-  </section>
-  <figure class="wrap place">
-    <div class="place__media zoom" data-reveal><img class="zoom__img" src="assets/img/about-entrance-1600.webp" srcset="assets/img/about-entrance-800.webp 800w, assets/img/about-entrance-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 82vw" alt="Rendering of the Club 70 entrance in Long Island City" width="1600" height="900"></div>
-    <figcaption class="place__caption" data-reveal style="--d:1"><span class="label">Club&nbsp;70 · Long Island City</span><span class="label">Where it started</span></figcaption>
-  </figure>
+<main class="wrap chapters">
+  <!-- motion.js marks the current section. -->
+  <nav class="toc label" aria-label="On this page" data-toc>
+    <ol>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#team">Team</a></li>
+    </ol>
+  </nav>
 
-  <!-- Our values: a bento row: two tall photo cards (a, d) either side of two stacked text cards (b, c). -->
-  <section id="values" class="wrap split values">
-    <span class="label split__label" data-reveal>Our values</span>
-    <div class="split__body">
-      <h2 class="section-title" data-reveal style="--d:1">Our values are core to how we build, partner, and <em class="foil">work together.</em></h2>
-      <div class="values__grid">
-        <article class="value value--a" data-reveal>
+  <div class="chapters__body">
+    <section id="story" class="chapter intro">
+      <span class="label chapter__label" data-reveal>Our story</span>
+      <h1 class="intro__title" data-light>We started with Club&nbsp;70, a social racket club in Long Island City, because we <em class="foil">craved</em> and <em class="foil">envisioned</em> a space New&nbsp;York didn&rsquo;t yet have.</h1>
+      <p class="text intro__text" data-reveal style="--d:2">We&rsquo;ve followed that same instinct ever since, growing into a family of brands, each one built for people who&rsquo;ll keep coming back. Today we back founders with capital and work beside them day to day, from finding the site and building it out to running the floor.</p>
+      <figure class="place">
+        <div class="place__media" data-reveal><img src="assets/img/hero-badminton-1672.webp" srcset="assets/img/hero-badminton-1000.webp 1000w, assets/img/hero-badminton-1672.webp 1672w" sizes="(max-width: 1000px) 100vw, 70vw" alt="Players mid-rally on the Club 70 badminton courts" width="1672" height="941"></div>
+        <figcaption class="place__caption" data-reveal style="--d:1"><span class="label">Club&nbsp;70 · Long Island City</span><span class="label">Where it started</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="values" class="chapter values">
+      <span class="label chapter__label" data-reveal>Our values</span>
+      <h2 class="section-title" data-light>Our values are core to how we build, partner, and <em class="foil">work together.</em></h2>
+      <div class="values__grid" data-reveal>
+        <article class="value value--a">
           <span class="label" aria-hidden="true">01</span>
           <h3 class="value__name">We build for community</h3>
           <p class="value__desc">A great third space is somewhere you&rsquo;re known. We design for regulars, not just first visits: places where neighbors become friends and members become a community.</p>
-          <div class="value__media"><img src="assets/img/value-community-1400.webp" srcset="assets/img/value-community-800.webp 800w, assets/img/value-community-1400.webp 1400w" sizes="(max-width: 1000px) 100vw, 45vw" alt="A group of friends crowding in for a selfie at a bar" width="1400" height="933" loading="lazy" style="object-position: center 35%"></div>
+          <div class="value__media"><img src="assets/img/value-community-1400.webp" srcset="assets/img/value-community-800.webp 800w, assets/img/value-community-1400.webp 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1320px) 50vw, 35vw" alt="A group of friends crowding in for a selfie at a bar" width="1400" height="933" loading="lazy" style="object-position: center 35%"></div>
         </article>
-        <article class="value value--b" data-reveal style="--d:1">
+        <article class="value value--b">
           <span class="label" aria-hidden="true">02</span>
           <h3 class="value__name">We bridge cultures</h3>
           <p class="value__desc">Many of our brands begin with family recipes and traditions. We share them with care and without dilution, so they feel like home to some and a discovery to others.</p>
         </article>
-        <article class="value value--c" data-reveal style="--d:2">
+        <article class="value value--c">
           <span class="label" aria-hidden="true">03</span>
           <h3 class="value__name">We invest for the long term</h3>
           <p class="value__desc">We invest in places and people meant to last: brands that earn their spot in a neighborhood, and teams that grow along with them.</p>
         </article>
-        <article class="value value--d" data-reveal style="--d:3">
+        <article class="value value--d">
           <span class="label" aria-hidden="true">04</span>
           <h3 class="value__name">We take hospitality personally</h3>
           <p class="value__desc">Hospitality is how people feel when they leave. We hire for warmth, train for craft, and sweat the details guests may never notice but always feel.</p>
-          <div class="value__media"><img src="assets/img/value-hospitality-900.webp" srcset="assets/img/value-hospitality-600.webp 600w, assets/img/value-hospitality-900.webp 900w" sizes="(max-width: 1000px) 100vw, 25vw" alt="The Yumpling team plating dishes for a catered event" width="900" height="1125" loading="lazy"></div>
+          <div class="value__media"><img src="assets/img/value-hospitality-900.webp" srcset="assets/img/value-hospitality-600.webp 600w, assets/img/value-hospitality-900.webp 900w" sizes="(max-width: 1320px) 100vw, 25vw" alt="The Yumpling team plating dishes for a catered event" width="900" height="1125" loading="lazy"></div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Our mission: the heading lights up word by word as it scrolls in. -->
-  <section id="mission" class="wrap split mission">
-    <span class="label split__label" data-reveal>Our mission</span>
-    <div class="split__body">
+    <section id="mission" class="chapter mission">
+      <span class="label chapter__label" data-reveal>Our mission</span>
       <h2 class="section-title" data-light>We believe the places people gather carry <em class="foil">more than a menu</em> or a membership.</h2>
       <p class="text" data-reveal style="--d:2">Our mission is to build third spaces that bring people together across backgrounds and generations. That&rsquo;s why every Seventy brand starts with a real community, honors the cultures it comes from, and treats hospitality as the product.</p>
-    </div>
-  </section>
+    </section>
 
-  <!-- Team. Chalk-style portraits: 600×600 SVGs used as masks, so CSS sets their colour (--portrait-color). -->
-  <section id="team" class="wrap split team">
-    <span class="label split__label" data-reveal>The team</span>
-    <div class="split__body">
-      <h2 class="section-title" data-reveal style="--d:1">We are a <em class="foil">close, curious team</em> of operators, builders and hosts.</h2>
-      <div class="team__list">
+    <!-- Portraits are masks (256px transparent WebP); CSS sets their colour with --portrait-color. -->
+    <section id="team" class="chapter team">
+      <span class="label chapter__label" data-reveal>The team</span>
+      <h2 class="section-title" data-light>We are a <em class="foil">close, curious team</em> of operators, builders and hosts.</h2>
+      <div>
         <article class="person" data-reveal>
-          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/ryan.svg); mask-image: url(assets/img/team/ryan.svg)"></span>
+          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/ryan.webp); mask-image: url(assets/img/team/ryan.webp)"></span>
           <div class="person__who">
             <h3 class="person__name">Ryan Sun</h3>
             <span class="label">Founder &amp; CEO</span>
@@ -92,7 +94,7 @@
           <p class="person__bio">Ryan founded Seventy Hospitality after years in finance at Ares, Roark and Blue&nbsp;Owl. A longtime badminton player, he built Club&nbsp;70 around the sport and now sets the direction for the group and every brand it backs.</p>
         </article>
         <article class="person" data-reveal>
-          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/adam.svg); mask-image: url(assets/img/team/adam.svg)"></span>
+          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/adam.webp); mask-image: url(assets/img/team/adam.webp)"></span>
           <div class="person__who">
             <h3 class="person__name">Adam Kissner</h3>
             <span class="label">Head of Food &amp; Beverage</span>
@@ -100,7 +102,7 @@
           <p class="person__bio">Adam brings an extensive food and beverage background to Seventy. Most recently he was beverage director at Unapologetic Foods, the group behind Semma, and before that head bartender at Blue Hill at Stone Barns.</p>
         </article>
         <article class="person" data-reveal>
-          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/colene.svg); mask-image: url(assets/img/team/colene.svg)"></span>
+          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/colene.webp); mask-image: url(assets/img/team/colene.webp)"></span>
           <div class="person__who">
             <h3 class="person__name">Colene Lee</h3>
             <span class="label">Chief Financial Officer</span>
@@ -108,7 +110,7 @@
           <p class="person__bio">Colene is a certified public accountant who began her career at Deloitte. She leads finance across Seventy and its brands, from investment and capital planning to the day-to-day numbers behind each opening.</p>
         </article>
         <article class="person" data-reveal>
-          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/eddy.svg); mask-image: url(assets/img/team/eddy.svg)"></span>
+          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/eddy.webp); mask-image: url(assets/img/team/eddy.webp)"></span>
           <div class="person__who">
             <h3 class="person__name">Eddy Han</h3>
             <span class="label">Chief Development Officer</span>
@@ -116,7 +118,7 @@
           <p class="person__bio">Eddy spent years as a head estimator at Gowanus Group and Kokolakis Contracting, leading preconstruction on projects nationwide. At Seventy he takes each project from site search through opening day.</p>
         </article>
         <article class="person" data-reveal>
-          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/olivia.svg); mask-image: url(assets/img/team/olivia.svg)"></span>
+          <span class="person__art" aria-hidden="true" style="-webkit-mask-image: url(assets/img/team/olivia.webp); mask-image: url(assets/img/team/olivia.webp)"></span>
           <div class="person__who">
             <h3 class="person__name">Olivia Zha</h3>
             <span class="label">Head of Design</span>
@@ -124,34 +126,19 @@
           <p class="person__bio">Olivia leads design across Seventy and its brands, from identity to digital. She comes from a background in tech and product, having led digital experiences at both venture-backed creative startups and large global corporations.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="press" class="wrap split press">
-    <span class="label split__label" data-reveal>Press &amp; inquiries</span>
-    <div class="split__body press__items">
-      <div class="press__item" data-reveal style="--d:1">
-        <span class="press__key">Email</span>
-        <a class="press__link" href="mailto:contact@seventyhospitality.com">contact@seventyhospitality.com</a>
-      </div>
-      <div class="press__item" data-reveal style="--d:2">
-        <span class="press__key">Media kit</span>
-        <!-- Placeholder: add href="..." pointing at the media kit file when it's ready. -->
-        <a class="press__link">Download PDF, logos and imagery <span aria-hidden="true">&darr;</span></a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer class="footer">
   <div class="wrap wrap--wide">
-    <div class="footer__inner" data-reveal>
-      <img class="footer__logo" src="assets/img/seventy-logo.png" alt="Seventy Hospitality" width="758" height="72">
-      <span class="label">&copy; 2026 · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
+    <div class="footer__inner">
+      <span class="label">&copy; 2026 Seventy Hospitality, All Rights Reserved</span>
+      <nav class="label footer__links" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
     </div>
   </div>
 </footer>
 
-<script src="assets/motion.js?v=15"></script>
+<script src="assets/motion.js?v=50"></script>
 </body>
 </html>
