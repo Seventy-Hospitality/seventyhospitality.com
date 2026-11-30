@@ -62,7 +62,7 @@ The form on `contact.html` emails contact@seventyhospitality.com through [FormSu
 
 1. Branch off `main`: `git checkout -b my-change`
 2. Edit the HTML and `assets/site.css`, and preview locally.
-3. If you changed `assets/site.css` or any script in `assets/`, bump the `?v=` number on their links in every page's HTML (e.g. `site.css?v=10` → `?v=11`). Browsers keep old copies otherwise, and visitors won't see the change.
+3. If you changed `assets/site.css`, any script in `assets/` or a brand logo, bump the `?v=` number on their links in every page's HTML (e.g. `site.css?v=10` → `?v=11`). Browsers keep old copies otherwise, and visitors won't see the change.
 4. Open a pull request. When it merges to `main`, the site goes live.
 
 The Club 70 member platform (API, admin web app, mobile app) lives in a separate repo: [Seventy-Hospitality/seventy](https://github.com/Seventy-Hospitality/seventy).
