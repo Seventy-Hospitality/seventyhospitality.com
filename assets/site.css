@@ -75,6 +75,7 @@ p, h1, h2, h3, ol, figure { margin: 0; }
 h1, h2, h3 { text-wrap: balance; }
 h1, h2, .story__lead { letter-spacing: var(--tracking-display); }
 p { text-wrap: pretty; }   /* no one-word last line */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--content-gutter); }
 .wrap--wide { padding-inline: var(--gutter); }
@@ -241,14 +242,13 @@ p { text-wrap: pretty; }   /* no one-word last line */
 .story {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--space-24);
-  min-height: 100svh;
-  padding-block: calc(var(--header-h) + var(--space-64)) var(--space-64);
+  padding-block: var(--section);   /* same rhythm as the sections below */
 }
+.story .section-label { margin-bottom: 0; }   /* the flex gap already spaces it */
 .story__lead {
   max-width: 740px;
-  font: var(--text-heading);
+  font: var(--text-heading);   /* one clear step below the hero headline at every width */
 }
 
 /* ---------- Portfolio (home) ---------- */
@@ -285,6 +285,20 @@ p { text-wrap: pretty; }   /* no one-word last line */
 /* Cards that link to a site: the glass clears on hover. */
 .brand:has(a):hover .brand__media::after,
 .brand:has(a:focus-visible) .brand__media::after { opacity: 0; }
+/* Cards with no site yet: the glass clears too, and a "Coming soon" note fades up. */
+.brand:not(:has(a)):hover .brand__media::after { opacity: 0; }
+.brand__soon {
+  position: absolute;
+  bottom: var(--space-24);
+  left: 50%;
+  z-index: 1;
+  color: var(--cream);
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 6px;
+  transition: opacity .5s var(--ease), translate .5s var(--ease);
+}
+.brand:hover .brand__soon { opacity: 1; translate: -50% 0; }
 .brand__logo {
   position: absolute;
   top: 50%;
@@ -300,8 +314,14 @@ p { text-wrap: pretty; }   /* no one-word last line */
 .brand__logo--killgreen { font-family: "Liu Jian Mao Cao", cursive; font-size: 34px; line-height: 1; color: var(--cream); }
 .brand__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-8) var(--space-12); }
 .brand__name { font: var(--text-subheading); }
+/* A brand with more than one location cycles through them. */
+.brand__place-word { display: inline-block; transition: opacity .35s ease, translate .35s ease; }
+.brand__place-word.is-out { opacity: 0; translate: 0 6px; }
 .brand__name a::after { content: ""; position: absolute; inset: 0; z-index: 2; }   /* whole card opens the brand's site */
 .brand__desc { max-width: 34ch; margin-top: calc(var(--space-4) * -1); font: var(--text-small); color: var(--muted); }
+/* Press links in a description sit above the whole-card link so they open their own article. */
+.brand__desc a { position: relative; z-index: 3; color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.brand__desc a:hover { color: var(--cream); text-decoration-color: currentColor; }
 
 /* ---------- Our business (home) ---------- */
 
@@ -392,8 +412,9 @@ p { text-wrap: pretty; }   /* no one-word last line */
 
 
 .person {
+  --portrait: 76px;
   display: grid;
-  grid-template-columns: 64px minmax(200px, 1fr) minmax(0, 1.5fr);
+  grid-template-columns: var(--portrait) minmax(200px, .7fr) minmax(0, 2fr);
   align-items: start;
   gap: var(--space-8) var(--space-32);
   padding: var(--space-48) 0 var(--space-32);
@@ -401,16 +422,16 @@ p { text-wrap: pretty; }   /* no one-word last line */
 /* The drawing is a mask over a solid colour. */
 .person__art {
   --portrait-color: var(--accent-light);
-  width: 64px;
-  height: 64px;
+  width: var(--portrait);
+  height: var(--portrait);
   background: var(--portrait-color);
   -webkit-mask: left bottom / contain no-repeat;
   mask: left bottom / contain no-repeat;
 }
-.person__who { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-8); }
+.person__who { display: flex; flex-direction: column; gap: var(--space-4); align-self: center; }   /* centred on the portrait */
 .person__name { font: var(--text-subheading); transition: color .4s ease; }
 .person:hover .person__name { color: var(--sage); }
-.person__bio { max-width: 52ch; padding-top: var(--space-8); font: var(--text-small); color: var(--muted); }
+.person__bio { max-width: 80ch; padding-top: var(--space-8); font: var(--text-small); color: var(--muted); }
 
 /* ---------- Contact page ---------- */
 
@@ -674,7 +695,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
   .place__media { aspect-ratio: 3 / 2; }
   .values__grid { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d"; }
   .value { --pad: var(--space-24); }
-  .person { grid-template-columns: 64px 1fr; gap: var(--space-8) var(--space-24); }
+  .person { --portrait: 80px; grid-template-columns: var(--portrait) 1fr; gap: var(--space-8) var(--space-24); }
   .person__bio { grid-column: 1 / -1; }
   .legal__head { margin-bottom: var(--space-48); }
 }

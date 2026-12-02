@@ -13,19 +13,21 @@
   }).observe(video);
 })();
 
-// Headline: fades the phrase out, swaps in the next one from data-words, and fades it back in.
+// Rotating words: the hero headline phrase and multi-location brand labels. Each fades out, swaps in the
+// next entry from data-words, and fades back in.
 (function () {
-  var word = document.querySelector('[data-words]');
-  if (!word || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var words = word.dataset.words.split(',').map(function (w) { return w.trim(); });
-  var current = 0;
-  if (words.length < 2) return;
-  setInterval(function () {
-    word.classList.add('is-out');
-    setTimeout(function () {
-      current = (current + 1) % words.length;
-      word.textContent = words[current];
-      word.classList.remove('is-out');
-    }, 350);
-  }, 4500);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-words]').forEach(function (word) {
+    var words = word.dataset.words.split(',').map(function (w) { return w.trim(); });
+    var current = 0;
+    if (words.length < 2) return;
+    setInterval(function () {
+      word.classList.add('is-out');
+      setTimeout(function () {
+        current = (current + 1) % words.length;
+        word.textContent = words[current];
+        word.classList.remove('is-out');
+      }, 350);
+    }, 4500);
+  });
 })();
