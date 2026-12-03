@@ -53,7 +53,7 @@ GitHub Pages serves this repo from the root of the `main` branch. **Merging to `
 
 ## Contact form
 
-The form on `contact.html` emails contact@seventyhospitality.com through [FormSubmit](https://formsubmit.co). There's no account or key.
+The form on `contact.html` emails hello@seventyhospitality.com through [FormSubmit](https://formsubmit.co). There's no account or key.
 
 - **First message:** FormSubmit sends that inbox a confirmation email. Click the link in it once. Until then nothing is delivered and visitors see the "didn't send" message. Test from the live site.
 - **Changing the recipient:** edit the address in the form's `action`, then confirm the new one the same way.

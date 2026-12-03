@@ -36,8 +36,13 @@
     error.hidden = true;
     busy(true);
 
+    // FormSubmit can be very slow to answer; give up after 20 seconds so the button never hangs.
+    var timeout = window.AbortController ? new AbortController() : null;
+    var timer = timeout && setTimeout(function () { timeout.abort(); }, 20000);
+
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method: 'POST',
+      signal: timeout ? timeout.signal : undefined,
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(data)
     }).then(function (res) {
@@ -54,7 +59,7 @@
     }).catch(function (err) {
       console.error('Contact form:', err.message);
       error.hidden = false;   // what they typed stays in the form
-    }).then(function () { busy(false); });
+    }).then(function () { clearTimeout(timer); busy(false); });
   });
 
   panel.querySelector('button').addEventListener('click', function () {
