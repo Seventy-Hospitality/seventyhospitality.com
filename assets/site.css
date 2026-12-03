@@ -98,7 +98,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
 /* A hand-drawn line (SVG mask). In a list, the first line starts with a doorway and the last one ends with it.
    To add it somewhere: put the selector in these lists and leave 24px of room at the top. */
 .offer, .person, .contact__list, .footer__inner { position: relative; }
-.offer::before, .person::before, .contact__list::before, .footer__inner::before {
+.offer::before, .person::before, .person:last-child::after, .contact__list::before, .footer__inner::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -107,17 +107,20 @@ p { text-wrap: pretty; }   /* no one-word last line */
   -webkit-mask: url(svg/rule-line.svg) 0 0 / 100% 24px no-repeat;
   mask: url(svg/rule-line.svg) 0 0 / 100% 24px no-repeat;
 }
-:is(.offer, .person):is(:first-child, :last-child)::before {
+.offer:is(:first-child, :last-child)::before, .person:first-child::before, .person:last-child::after {
   background: linear-gradient(90deg, var(--accent) 32px, var(--rule) 110px);
   -webkit-mask: url(svg/rule-door.svg) 0 0 / 48px 24px no-repeat, url(svg/rule-line.svg) 48px 0 / calc(100% - 48px) 24px no-repeat;
   mask: url(svg/rule-door.svg) 0 0 / 48px 24px no-repeat, url(svg/rule-line.svg) 48px 0 / calc(100% - 48px) 24px no-repeat;
 }
 /* Flipped, so the last door is at the right-hand end. */
-:is(.offer, .person):last-child::before { transform: scaleX(-1); }
+.offer:last-child::before, .person:last-child::after { transform: scaleX(-1); }
+/* The team list closes with its own doorway line under the last person. */
+.person:last-child::after { inset: auto 0 -7px; }   /* matches the lines above */
 /* Drawn in as its item scrolls in. */
-.js :is(.offer, .person)[data-reveal]::before { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease) calc(var(--d, 0) * 140ms + 200ms); }
-.js :is(.offer, .person):last-child[data-reveal]::before { clip-path: inset(0 0 0 100%); }
-.js :is(.offer, .person)[data-reveal].is-in::before { clip-path: inset(0); }
+.js :is(.offer, .person)[data-reveal]::before, .js .person:last-child[data-reveal]::after { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease) calc(var(--d, 0) * 140ms + 200ms); }
+.js .offer:last-child[data-reveal]::before, .js .person:last-child[data-reveal]::after { clip-path: inset(0 0 0 100%); }
+.js .person:last-child[data-reveal]::after { transition-delay: 600ms; }
+.js :is(.offer, .person)[data-reveal].is-in::before, .js .person:last-child[data-reveal].is-in::after { clip-path: inset(0); }
 
 /* ---------- Motion ---------- */
 
@@ -140,7 +143,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
 .foil {
   font-family: var(--italic);
   font-style: italic;
-  font-size: .94em;
+  font-size: .85em;
   background-image: linear-gradient(105deg,
     var(--accent) 0%, var(--accent-light) 7%, var(--accent) 12%, var(--accent-deep) 18%, var(--accent) 22%,
     var(--accent-light) 28%, var(--accent) 34%, var(--accent-deep) 46%, var(--accent) 56%, var(--accent-deep) 66%,
@@ -185,7 +188,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
 }
 .masthead__logo { flex-shrink: 0; }   /* never squeezed by the links */
 /* The 7 hangs below the letters; nudge down so the caps line up with the nav. */
-.masthead__logo img { width: auto; height: 13px; opacity: .92; transform: translateY(2px); }
+.masthead__logo img { width: auto; height: 15px; opacity: .92; transform: translateY(2px); }
 .nav { display: flex; gap: var(--space-32); }
 .nav a { color: var(--cream); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--sage); }
@@ -232,7 +235,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
   font: var(--text-display);
   text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
 }
-.hero__word { display: inline-block; }
+.hero__word { display: inline-block; margin-left: 1px; }   /* the smaller italic otherwise crowds "the" */
 .hero__word.is-out { opacity: 0; transform: translateY(14px); }
 .hero__place { flex-shrink: 0; opacity: .75; color: var(--cream); }
 
@@ -411,14 +414,16 @@ p { text-wrap: pretty; }   /* no one-word last line */
 .value--d .value__media img { object-position: center 30%; }
 
 
+.team { --portrait: 76px; }
 .person {
-  --portrait: 76px;
   display: grid;
   grid-template-columns: var(--portrait) minmax(200px, .7fr) minmax(0, 2fr);
   align-items: start;
   gap: var(--space-8) var(--space-32);
-  padding: var(--space-48) 0 var(--space-32);
+  padding-block: var(--space-32);
 }
+/* The divider is drawn 21px down its 24px strip; lift it to just below the row's edge so the padding reads evenly. */
+.person::before { top: -17px; }
 /* The drawing is a mask over a solid colour. */
 .person__art {
   --portrait-color: var(--accent-light);
@@ -429,9 +434,12 @@ p { text-wrap: pretty; }   /* no one-word last line */
   mask: left bottom / contain no-repeat;
 }
 .person__who { display: flex; flex-direction: column; gap: var(--space-4); align-self: center; }   /* centred on the portrait */
-.person__name { font: var(--text-subheading); transition: color .4s ease; }
-.person:hover .person__name { color: var(--sage); }
+.person__name { font: var(--text-subheading); }
 .person__bio { max-width: 80ch; padding-top: var(--space-8); font: var(--text-small); color: var(--muted); }
+/* "Join us" sits under the closing doorway, as a plain left-aligned block. */
+.join { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-96); }
+.join__title { font: var(--text-heading); }
+.join__text { max-width: 640px; font: var(--text-body); color: var(--muted); }
 
 /* ---------- Contact page ---------- */
 
@@ -676,7 +684,7 @@ p { text-wrap: pretty; }   /* no one-word last line */
     --tracking-label: .16em;
   }
   .masthead { gap: var(--space-12); }
-  .masthead__logo img { height: min(13px, 3.33vw); }
+  .masthead__logo img { height: min(15px, 3.85vw); }
   .nav { gap: min(var(--space-12), 3vw); }
   .footer__links a { padding-block: var(--space-12); margin-block: calc(var(--space-12) * -1); }   /* easier to tap */
   .hero__video { object-position: calc(50% + 100px) 50%; }
@@ -695,7 +703,8 @@ p { text-wrap: pretty; }   /* no one-word last line */
   .place__media { aspect-ratio: 3 / 2; }
   .values__grid { grid-template-columns: 1fr; grid-template-areas: "a" "b" "c" "d"; }
   .value { --pad: var(--space-24); }
-  .person { --portrait: 80px; grid-template-columns: var(--portrait) 1fr; gap: var(--space-8) var(--space-24); }
+  .team { --portrait: 80px; }
+  .person { grid-template-columns: var(--portrait) 1fr; gap: var(--space-8) var(--space-24); }
   .person__bio { grid-column: 1 / -1; }
   .legal__head { margin-bottom: var(--space-48); }
 }
