@@ -14,7 +14,7 @@ The Seventy Hospitality website. It's static HTML, CSS and a little vanilla Java
 │   ├── motion.js   # Scroll reveals, sticky header, About page contents and lit-up heading
 │   ├── hero.js     # Home hero video (speed: data-speed in index.html) and rotating headline
 │   ├── contact.js  # Sends the contact form; New York date and time
-│   ├── img/        # Photos (WebP, two sizes each) and team/ portraits (tinted by CSS)
+│   ├── img/        # Photos (WebP, two sizes each) and team/ photos (400×500 WebP)
 │   ├── video/      # Home hero video and its poster
 │   └── svg/        # Brand logos
 ├── serve.py        # Local preview server
